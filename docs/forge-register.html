@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dreamborn — Forge Register</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --crimson: #8C1A13; --crimson-dim: rgba(140,26,19,0.15);
+  --lime: #8DC63F; --lime-dark: #6A9A2C; --lime-dim: rgba(141,198,63,0.12);
+  --taupe: #6B5F54;
+  --bg:      #0A0807;
+  --bg2:     #100D0C;
+  --bg3:     #171110;
+  --surface: #1C1614;
+  --surface2:#221A18;
+  --border:  #2A1F1C;
+  --border2: #362824;
+  --text:    #E8E2DE;
+  --muted:   #6B5F54;
+  --faint:   #3D3530;
+  --amber:   #C9963A;
+}
+body { background: #EDEAE6; font-family: 'DM Sans', sans-serif; }
+
+.page-label { text-align: center; padding: 1.5rem 2rem 1rem; font-family: 'DM Sans', sans-serif; font-size: 0.65rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #9B8E87; }
+
+/* ── APP SHELL ── */
+.app { max-width: 960px; margin: 0 auto 3rem; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,0.3); display: flex; height: 620px; }
+
+/* SIDEBAR */
+.sidebar { width: 200px; flex-shrink: 0; background: var(--bg); border-right: 1px solid var(--border); display: flex; flex-direction: column; }
+.sidebar-logo { padding: 1rem 1rem 0.75rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.6rem; }
+.logo-mark { display: flex; position: relative; width: 22px; height: 22px; flex-shrink: 0; }
+.lm1 { position: absolute; width: 15px; height: 15px; border-radius: 50%; background: var(--crimson); left: 0; top: 3px; opacity: 0.85; }
+.lm2 { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--lime); right: 0; top: 0; opacity: 0.8; }
+.lm3 { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--taupe); right: 1px; top: 8px; opacity: 0.6; }
+.sidebar-wordmark { font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.78rem; color: var(--text); letter-spacing: 0.03em; }
+.sidebar-wordmark span { color: var(--crimson); }
+.sidebar-tag { font-size: 0.5rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); margin-left: auto; font-family: 'Fira Code', monospace; }
+
+.nav-section { padding: 0.75rem 0 0; flex: 1; overflow-y: auto; }
+.nav-group-label { font-size: 0.5rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--faint); padding: 0.4rem 1rem 0.3rem; }
+.nav-item { display: flex; align-items: center; gap: 0.5rem; padding: 0.45rem 1rem; font-size: 0.72rem; color: var(--muted); cursor: pointer; transition: all 0.15s; }
+.nav-item:hover { color: var(--text); background: var(--surface); }
+.nav-item.active { color: var(--text); background: var(--bg3); border-left: 2px solid var(--crimson); padding-left: calc(1rem - 2px); }
+.nav-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+.nav-count { margin-left: auto; font-family: 'Fira Code', monospace; font-size: 0.58rem; color: var(--faint); background: var(--surface2); padding: 0.1rem 0.35rem; border-radius: 3px; }
+
+.sidebar-footer { border-top: 1px solid var(--border); padding: 0.75rem 1rem; }
+.sf-row { display: flex; align-items: center; gap: 0.5rem; }
+.sf-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); animation: pulse 1.5s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.3;transform:scale(.7)} }
+.sf-text { font-size: 0.62rem; color: var(--muted); font-family: 'Fira Code', monospace; }
+
+/* MAIN */
+.main { flex: 1; background: var(--bg2); display: flex; flex-direction: column; overflow: hidden; }
+
+/* TOPBAR */
+.topbar { height: 44px; flex-shrink: 0; background: var(--bg); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 1.25rem; gap: 1rem; }
+.topbar-title { font-size: 0.72rem; font-weight: 600; color: var(--text); }
+.topbar-sub { font-family: 'Fira Code', monospace; font-size: 0.58rem; color: var(--muted); }
+.topbar-actions { margin-left: auto; display: flex; gap: 0.5rem; }
+.tb-btn { font-size: 0.62rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.7rem; border-radius: 3px; cursor: pointer; border: 1px solid transparent; font-family: 'DM Sans', sans-serif; }
+.tb-btn--ghost { background: transparent; color: var(--muted); border-color: var(--border2); }
+.tb-btn--ghost:hover { color: var(--text); }
+.tb-btn--primary { background: var(--crimson); color: white; border-color: var(--crimson); }
+
+/* CONTENT */
+.content { flex: 1; overflow-y: auto; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; }
+
+/* STAT ROW */
+.stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
+.stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.85rem 1rem; }
+.sc-label { font-size: 0.58rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+.sc-value { font-family: 'Fira Code', monospace; font-size: 1.35rem; font-weight: 500; line-height: 1; }
+.sc-value.green { color: var(--lime); }
+.sc-value.crim { color: var(--crimson); }
+.sc-value.amber { color: var(--amber); }
+.sc-value.white { color: var(--text); }
+.sc-sub { font-size: 0.58rem; color: var(--faint); margin-top: 0.3rem; font-family: 'Fira Code', monospace; }
+
+/* TASK TABLE */
+.table-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.table-header { display: grid; grid-template-columns: 24px 1fr 100px 90px 80px; gap: 0.75rem; padding: 0.6rem 1rem; border-bottom: 1px solid var(--border); background: var(--bg3); }
+.th { font-size: 0.55rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); }
+.table-row { display: grid; grid-template-columns: 24px 1fr 100px 90px 80px; gap: 0.75rem; padding: 0.6rem 1rem; border-bottom: 1px solid var(--border); align-items: center; transition: background 0.1s; cursor: default; }
+.table-row:last-child { border-bottom: none; }
+.table-row:hover { background: var(--bg3); }
+.tr-num { font-family: 'Fira Code', monospace; font-size: 0.6rem; color: var(--faint); }
+.tr-task { }
+.tr-title { font-size: 0.72rem; color: var(--text); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tr-phase { font-family: 'Fira Code', monospace; font-size: 0.58rem; color: var(--muted); margin-top: 0.15rem; }
+.tr-agent { font-family: 'Fira Code', monospace; font-size: 0.62rem; color: var(--lime-dark); }
+.tr-agent.amber { color: var(--amber); }
+.tr-agent.dim { color: var(--faint); }
+.status-pill { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.18rem 0.5rem; border-radius: 3px; font-size: 0.58rem; font-family: 'Fira Code', monospace; font-weight: 500; }
+.sp-complete { background: rgba(141,198,63,0.1); color: var(--lime-dark); border: 1px solid rgba(141,198,63,0.2); }
+.sp-progress { background: rgba(201,150,58,0.1); color: var(--amber); border: 1px solid rgba(201,150,58,0.25); }
+.sp-blocked  { background: rgba(140,26,19,0.12); color: #c4352b; border: 1px solid rgba(140,26,19,0.25); }
+.sp-pending  { background: transparent; color: var(--faint); border: 1px solid var(--border2); }
+.tr-cost { font-family: 'Fira Code', monospace; font-size: 0.62rem; color: var(--faint); text-align: right; }
+
+/* LOG PANEL */
+.log-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.log-header { padding: 0.55rem 1rem; border-bottom: 1px solid var(--border); background: var(--bg3); display: flex; align-items: center; gap: 0.75rem; }
+.log-title { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.log-badge { font-family: 'Fira Code', monospace; font-size: 0.55rem; color: var(--lime-dark); background: var(--lime-dim); border: 1px solid rgba(141,198,63,0.2); padding: 0.1rem 0.4rem; border-radius: 2px; }
+.log-body { padding: 0.75rem 1rem; font-family: 'Fira Code', monospace; font-size: 0.62rem; line-height: 2; color: #8a7e78; background: #0e0c0b; }
+.ll { color: var(--lime); } .lc { color: #c4352b; } .lg { color: var(--amber); } .ld { color: var(--faint); }
+
+/* ── COMPARISON ── */
+.compare { max-width: 960px; margin: 0 auto 1.5rem; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+.cmp-card { background: white; border-radius: 8px; padding: 1.25rem; border: 1px solid #E2DDD8; }
+.cmp-card h4 { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #9B8E87; margin-bottom: 0.75rem; }
+.cmp-card p { font-size: 0.72rem; color: #6B5F54; line-height: 1.7; }
+.cmp-card ul { font-size: 0.72rem; color: #6B5F54; line-height: 1.9; padding-left: 1rem; }
+</style>
+</head>
+<body>
+
+<div class="page-label">Register C3 — Forge · data-register="forge" · Internal tools / Cockpit</div>
+
+<!-- APP MOCKUP -->
+<div class="app">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark"><div class="lm1"></div><div class="lm2"></div><div class="lm3"></div></div>
+      <span class="sidebar-wordmark">DREAM<span>BORN</span></span>
+      <span class="sidebar-tag">forge</span>
+    </div>
+    <div class="nav-section">
+      <div class="nav-group-label">Workspace</div>
+      <div class="nav-item active"><div class="nav-dot" style="background:var(--crimson)"></div>Cockpit<span class="nav-count">7</span></div>
+      <div class="nav-item"><div class="nav-dot" style="background:var(--lime)"></div>Agents</div>
+      <div class="nav-item"><div class="nav-dot" style="background:var(--amber)"></div>Phases</div>
+      <div class="nav-group-label" style="margin-top:0.5rem">Platform</div>
+      <div class="nav-item">Topics</div>
+      <div class="nav-item">Memory</div>
+      <div class="nav-item">Triggers</div>
+      <div class="nav-group-label" style="margin-top:0.5rem">Account</div>
+      <div class="nav-item">Settings</div>
+      <div class="nav-item">Exec Inbox<span class="nav-count" style="color:var(--crimson);background:var(--crimson-dim)">2</span></div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="sf-row">
+        <div class="sf-dot"></div>
+        <span class="sf-text">ccos2 · testnet</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <span class="topbar-title">Cockpit</span>
+      <span class="topbar-sub">phase-2 · 4/7 tasks</span>
+      <div class="topbar-actions">
+        <button class="tb-btn tb-btn--ghost">Refresh</button>
+        <button class="tb-btn tb-btn--primary">Dispatch Task</button>
+      </div>
+    </div>
+    <div class="content">
+      <!-- STATS -->
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="sc-label">Active Agents</div>
+          <div class="sc-value green">4</div>
+          <div class="sc-sub">of 6 live</div>
+        </div>
+        <div class="stat-card">
+          <div class="sc-label">Tasks Complete</div>
+          <div class="sc-value white">4 <span style="font-size:0.75rem;color:var(--faint)">/ 7</span></div>
+          <div class="sc-sub">phase-2</div>
+        </div>
+        <div class="stat-card">
+          <div class="sc-label">Blocked</div>
+          <div class="sc-value crim">1</div>
+          <div class="sc-sub">needs review</div>
+        </div>
+        <div class="stat-card">
+          <div class="sc-label">Cost Today</div>
+          <div class="sc-value amber">$0.087</div>
+          <div class="sc-sub">12 tasks run</div>
+        </div>
+      </div>
+
+      <!-- TASK TABLE -->
+      <div class="table-card">
+        <div class="table-header">
+          <div class="th">#</div>
+          <div class="th">Task</div>
+          <div class="th">Agent</div>
+          <div class="th">Status</div>
+          <div class="th" style="text-align:right">Cost</div>
+        </div>
+        <div class="table-row">
+          <div class="tr-num">001</div>
+          <div class="tr-task"><div class="tr-title">Wire pgvector schema to Atlas memory</div><div class="tr-phase">phase-2 · migration-013</div></div>
+          <div class="tr-agent">quinn</div>
+          <div><span class="status-pill sp-complete">complete</span></div>
+          <div class="tr-cost">$0.0042</div>
+        </div>
+        <div class="table-row">
+          <div class="tr-num">002</div>
+          <div class="tr-task"><div class="tr-title">Spec: worker agent memory integration</div><div class="tr-phase">phase-2 · memory-spec</div></div>
+          <div class="tr-agent">priya</div>
+          <div><span class="status-pill sp-complete">complete</span></div>
+          <div class="tr-cost">$0.0061</div>
+        </div>
+        <div class="table-row">
+          <div class="tr-num">003</div>
+          <div class="tr-task"><div class="tr-title">Implement embed.js memory library</div><div class="tr-phase">phase-2 · atlas-memory</div></div>
+          <div class="tr-agent amber">quinn@2</div>
+          <div><span class="status-pill sp-progress">in progress</span></div>
+          <div class="tr-cost">—</div>
+        </div>
+        <div class="table-row">
+          <div class="tr-num">004</div>
+          <div class="tr-task"><div class="tr-title">Review memory library architecture</div><div class="tr-phase">phase-2 · depends: 003</div></div>
+          <div class="tr-agent dim">vikram</div>
+          <div><span class="status-pill sp-pending">pending</span></div>
+          <div class="tr-cost">—</div>
+        </div>
+        <div class="table-row">
+          <div class="tr-num">005</div>
+          <div class="tr-task"><div class="tr-title">Cockpit SSE endpoint — live task feed</div><div class="tr-phase">phase-2 · cockpit</div></div>
+          <div class="tr-agent" style="color:var(--lc,#c4352b)">—</div>
+          <div><span class="status-pill sp-blocked">blocked</span></div>
+          <div class="tr-cost">—</div>
+        </div>
+      </div>
+
+      <!-- LOG -->
+      <div class="log-card">
+        <div class="log-header">
+          <span class="log-title">Consensus Log</span>
+          <span class="log-badge">LIVE · 0.0.8730503</span>
+        </div>
+        <div class="log-body">
+<span class="ld">14:23:01.441</span>  <span class="ll">quinn@2</span>   <span class="lg">task.claim</span>   #003   <span class="ld">embed.js · phase-2</span>
+<span class="ld">14:22:58.109</span>  <span class="ll">priya</span>     <span class="ll">task.complete</span> #002   <span class="ld">cost=$0.0061  dur=18.4s</span>
+<span class="ld">14:21:33.882</span>  <span class="ll">quinn</span>     <span class="ll">task.complete</span> #001   <span class="ld">cost=$0.0042  dur=14.2s</span>
+<span class="ld">14:21:19.004</span>  <span class="lc">engine</span>    <span class="lg">task.available</span> #003  <span class="ld">depends_on: []</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- COMPARISON -->
+<div class="compare">
+  <div class="cmp-card">
+    <h4>Brand Register</h4>
+    <ul>
+      <li>Bebas Neue display</li>
+      <li>Ambient orbs</li>
+      <li>5rem section padding</li>
+      <li>980–1200px wide</li>
+      <li>Emotional, dramatic</li>
+      <li>Lora italic subtext</li>
+    </ul>
+  </div>
+  <div class="cmp-card">
+    <h4>Forge Register ← new</h4>
+    <ul>
+      <li>DM Sans + Fira Code</li>
+      <li>No orbs — clean borders</li>
+      <li>8–12px gaps, dense grid</li>
+      <li>Full-window layout</li>
+      <li>Functional, data-first</li>
+      <li>Status colors prominent</li>
+    </ul>
+  </div>
+  <div class="cmp-card">
+    <h4>Editorial Register</h4>
+    <ul>
+      <li>Fraunces display</li>
+      <li>Warm white, clean</li>
+      <li>3rem section padding</li>
+      <li>680px narrow</li>
+      <li>Calm, reader-first</li>
+      <li>DM Sans 300 body</li>
+    </ul>
+  </div>
+</div>
+
+</body>
+</html>

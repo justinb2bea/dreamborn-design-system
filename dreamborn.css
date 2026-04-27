@@ -152,6 +152,52 @@
     --db-body-style: normal;
   }
 
+  /* --- SEMANTIC TOKENS: FORGE REGISTER (internal tools / cockpit) --- */
+
+  [data-register="forge"] {
+    --db-bg:         #0A0807;
+    --db-bg-2:       #100D0C;
+    --db-bg-3:       #171110;
+    --db-surface:    #1C1614;
+    --db-surface-2:  #221A18;
+    --db-border:     #2A1F1C;
+    --db-border-2:   #362824;
+
+    --db-text:       #E8E2DE;
+    --db-text-muted: var(--db-neutral-500);
+    --db-text-faint: #3D3530;
+
+    --db-accent:     var(--db-lime-500);
+    --db-accent-text: var(--db-lime-600);
+    --db-accent-bg:  rgba(141, 198, 63, 0.12);
+    --db-accent-border: rgba(141, 198, 63, 0.2);
+
+    --db-cta:        var(--db-crimson-600);
+    --db-cta-hover:  var(--db-crimson-700);
+    --db-cta-bg:     rgba(140, 26, 19, 0.15);
+
+    /* Status colors — more prominent in forge */
+    --db-status-live:    var(--db-lime-500);
+    --db-status-claim:   #C9963A;
+    --db-status-blocked: #C4352B;
+    --db-status-pending: #3D3530;
+
+    /* Typography — DM Sans primary, Fira Code co-equal */
+    --db-font-display: 'DM Sans', system-ui, sans-serif;
+    --db-font-body:    'DM Sans', system-ui, sans-serif;
+    --db-font-ui:      'DM Sans', system-ui, sans-serif;
+    --db-font-mono:    'Fira Code', 'SF Mono', monospace;
+
+    --db-display-weight: 600;
+    --db-display-tracking: 0;
+    --db-body-style: normal;
+
+    /* No orbs in forge */
+    --db-orb-primary:   transparent;
+    --db-orb-secondary: transparent;
+    --db-orb-tertiary:  transparent;
+  }
+
   /* --- SPACING --- */
 
   :root {
@@ -685,4 +731,168 @@
   .db-bg-2          { background: var(--db-bg-2); }
   .db-border        { border: 1px solid var(--db-border); }
   .db-sr-only       { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+  /* --- FORGE REGISTER COMPONENTS --- */
+
+  /* App shell */
+  .db-forge-shell {
+    display: flex;
+    height: 100vh;
+    background: var(--db-bg);
+    overflow: hidden;
+  }
+
+  /* Sidebar */
+  .db-forge-sidebar {
+    width: 200px;
+    flex-shrink: 0;
+    background: var(--db-bg);
+    border-right: 1px solid var(--db-border);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .db-forge-sidebar__logo {
+    padding: var(--db-space-4) var(--db-space-4) var(--db-space-3);
+    border-bottom: 1px solid var(--db-border);
+    display: flex;
+    align-items: center;
+    gap: var(--db-space-2);
+  }
+
+  .db-forge-sidebar__env {
+    margin-left: auto;
+    font-family: var(--db-font-mono);
+    font-size: 0.5rem;
+    color: var(--db-text-faint);
+    letter-spacing: 0.1em;
+  }
+
+  .db-forge-nav { flex: 1; overflow-y: auto; padding: var(--db-space-3) 0; }
+
+  .db-forge-nav__group {
+    font-size: 0.5rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--db-text-faint);
+    padding: var(--db-space-2) var(--db-space-4) var(--db-space-1);
+    margin-top: var(--db-space-2);
+  }
+
+  .db-forge-nav__item {
+    display: flex;
+    align-items: center;
+    gap: var(--db-space-2);
+    padding: var(--db-space-2) var(--db-space-4);
+    font-size: var(--db-text-xs);
+    color: var(--db-text-muted);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all var(--db-duration-fast) var(--db-ease);
+  }
+
+  .db-forge-nav__item:hover { color: var(--db-text); background: var(--db-surface); }
+
+  .db-forge-nav__item--active {
+    color: var(--db-text);
+    background: var(--db-bg-3);
+    border-left: 2px solid var(--db-cta);
+    padding-left: calc(var(--db-space-4) - 2px);
+  }
+
+  .db-forge-nav__count {
+    margin-left: auto;
+    font-family: var(--db-font-mono);
+    font-size: 0.58rem;
+    color: var(--db-text-faint);
+    background: var(--db-surface-2);
+    padding: 0.1rem var(--db-space-1);
+    border-radius: var(--db-radius-sm);
+  }
+
+  .db-forge-nav__count--alert { color: var(--db-cta); background: var(--db-cta-bg); }
+
+  /* Main */
+  .db-forge-main {
+    flex: 1;
+    background: var(--db-bg-2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Topbar */
+  .db-forge-topbar {
+    height: 44px;
+    flex-shrink: 0;
+    background: var(--db-bg);
+    border-bottom: 1px solid var(--db-border);
+    display: flex;
+    align-items: center;
+    padding: 0 var(--db-space-5);
+    gap: var(--db-space-4);
+  }
+
+  .db-forge-topbar__title { font-size: var(--db-text-sm); font-weight: 600; color: var(--db-text); }
+  .db-forge-topbar__sub   { font-family: var(--db-font-mono); font-size: 0.58rem; color: var(--db-text-muted); }
+  .db-forge-topbar__actions { margin-left: auto; display: flex; gap: var(--db-space-2); }
+
+  /* Scrollable content */
+  .db-forge-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--db-space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--db-space-4);
+  }
+
+  /* Stat card */
+  .db-forge-stat {
+    background: var(--db-surface);
+    border: 1px solid var(--db-border);
+    border-radius: var(--db-radius);
+    padding: var(--db-space-3) var(--db-space-4);
+  }
+
+  .db-forge-stat__label {
+    font-size: 0.58rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--db-text-muted);
+    margin-bottom: var(--db-space-1);
+  }
+
+  .db-forge-stat__value {
+    font-family: var(--db-font-mono);
+    font-size: var(--db-text-2xl);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--db-text);
+  }
+
+  .db-forge-stat__value--live    { color: var(--db-status-live); }
+  .db-forge-stat__value--blocked { color: var(--db-status-blocked); }
+  .db-forge-stat__value--pending { color: var(--db-status-claim); }
+  .db-forge-stat__sub { font-size: 0.58rem; color: var(--db-text-faint); margin-top: var(--db-space-1); font-family: var(--db-font-mono); }
+
+  /* Status pills */
+  .db-status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--db-space-1);
+    padding: 0.18rem var(--db-space-2);
+    border-radius: var(--db-radius-sm);
+    font-size: 0.58rem;
+    font-family: var(--db-font-mono);
+    font-weight: 500;
+    border: 1px solid transparent;
+  }
+
+  .db-status--complete { background: rgba(141,198,63,0.1);  color: var(--db-lime-600);       border-color: rgba(141,198,63,0.2); }
+  .db-status--progress { background: rgba(201,150,58,0.1);  color: var(--db-status-claim);   border-color: rgba(201,150,58,0.25); }
+  .db-status--blocked  { background: rgba(140,26,19,0.12);  color: var(--db-status-blocked); border-color: rgba(140,26,19,0.25); }
+  .db-status--pending  { background: transparent;           color: var(--db-text-faint);     border-color: var(--db-border-2); }
 }
