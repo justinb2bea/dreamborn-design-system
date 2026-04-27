@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dreamborn — Spacing & Layout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lora:ital,wght@1,400&family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --crimson: #8C1A13; --lime: #8DC63F; --lime-dark: #6A9A2C;
+  --taupe: #6B5F54; --warm: #FAF8F5; --dark: #0F0B0A;
+  --border: #E2DDD8; --muted: #9B8E87; --bg: #EDEAE6;
+}
+body { background: var(--bg); font-family: 'DM Sans', sans-serif; color: var(--dark); padding-bottom: 5rem; }
+
+.header { background: var(--dark); padding: 1.1rem 2.5rem; display: flex; align-items: center; gap: 1rem; }
+.header h1 { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+.header .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); flex-shrink: 0; }
+.header .section-tag { margin-left: auto; font-size: 0.6rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.3); }
+
+.page { max-width: 1040px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+.section-title { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #9B8E87; margin-bottom: 1.25rem; padding-bottom: 0.6rem; border-bottom: 1px solid #D8D3CE; display: flex; align-items: center; gap: 0.75rem; }
+.section-title span { color: #C8C0B8; font-weight: 400; }
+.mb3 { margin-bottom: 3rem; }
+
+/* ─── SPLIT PREVIEWS ─── */
+.preview-split { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 3rem; }
+@media (max-width: 720px) { .preview-split { grid-template-columns: 1fr; } }
+
+/* BRAND MINI-PAGE */
+.mini-brand {
+  background: var(--dark);
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  height: 560px;
+  display: flex;
+  flex-direction: column;
+}
+.mini-nav-b {
+  height: 44px; flex-shrink: 0;
+  background: rgba(255,255,255,0.03);
+  border-bottom: 1px solid #2e1f1c;
+  display: flex; align-items: center;
+  padding: 0 1.5rem; gap: 1.5rem;
+}
+.mini-nav-b .logo-pill { width: 60px; height: 10px; background: var(--crimson); border-radius: 2px; opacity: 0.7; }
+.mini-nav-b .link-pill { width: 30px; height: 6px; background: rgba(255,255,255,0.08); border-radius: 2px; }
+.mini-nav-b .cta-pill { margin-left: auto; width: 44px; height: 20px; border-radius: 3px; border: 1px solid var(--crimson); opacity: 0.5; }
+
+.mini-hero-b {
+  flex: 1;
+  padding: 3.5rem 2rem 2rem;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+/* ambient orbs */
+.mini-hero-b::before {
+  content:''; position: absolute; right: -50px; top: -50px;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: rgba(140,26,19,0.22); pointer-events: none;
+}
+.mini-hero-b::after {
+  content:''; position: absolute; right: 40px; top: 10px;
+  width: 80px; height: 80px; border-radius: 50%;
+  background: rgba(141,198,63,0.14); pointer-events: none;
+}
+
+.b-kicker { font-size: 0.55rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lime); margin-bottom: 1rem; }
+.b-hero-h { font-family: 'Bebas Neue', sans-serif; font-size: 3.2rem; line-height: 0.92; letter-spacing: 0.03em; color: white; }
+.b-hero-h span { color: var(--crimson); }
+.b-hero-sub { font-family: 'Lora', serif; font-style: italic; font-size: 0.8rem; color: rgba(255,255,255,0.4); line-height: 1.6; margin-top: 1rem; max-width: 220px; }
+.b-hero-cta { margin-top: 1.5rem; display: inline-block; font-size: 0.6rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: white; border: 1px solid rgba(255,255,255,0.2); border-radius: 3px; padding: 0.4rem 0.9rem; }
+
+.mini-section-b {
+  padding: 1.75rem 2rem;
+  border-top: 1px solid #2e1f1c;
+  background: #1a100e;
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;
+}
+.mini-stat { }
+.mini-stat-n { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--crimson); line-height: 1; }
+.mini-stat-n.green { color: var(--lime); }
+.mini-stat-l { font-size: 0.52rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.25); margin-top: 0.2rem; }
+
+/* spacing annotations brand */
+.ann-b { position: absolute; pointer-events: none; }
+.ann-line-b { position: absolute; border-left: 1px dashed rgba(141,198,63,0.3); }
+.ann-label-b { position: absolute; font-size: 0.5rem; font-family: 'SF Mono', monospace; color: rgba(141,198,63,0.5); white-space: nowrap; }
+.brace-b { position: absolute; border: 1px dashed rgba(141,198,63,0.25); border-right: none; }
+.brace-label { position: absolute; font-size: 0.48rem; font-family: 'SF Mono', monospace; color: rgba(141,198,63,0.4); white-space: nowrap; }
+
+/* EDITORIAL MINI-PAGE */
+.mini-ed {
+  background: var(--warm);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  height: 560px;
+  display: flex;
+  flex-direction: column;
+}
+.mini-nav-e {
+  height: 44px; flex-shrink: 0;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 1.5rem; gap: 1.5rem;
+}
+.mini-nav-e .logo-pill { width: 60px; height: 10px; background: var(--dark); border-radius: 2px; opacity: 0.6; }
+.mini-nav-e .link-pill { width: 28px; height: 5px; background: var(--border); border-radius: 2px; }
+.mini-nav-e .cta-pill { margin-left: auto; width: 44px; height: 20px; border-radius: 3px; background: var(--crimson); opacity: 0.7; }
+
+.mini-article {
+  flex: 1;
+  overflow: hidden;
+  padding: 2rem 2.5rem;
+  max-width: 100%;
+}
+.mini-article-inner { max-width: 380px; margin: 0 auto; }
+
+.e-meta-row { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.2rem; }
+.e-cat { font-size: 0.52rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lime-dark); }
+.e-dot { width: 2px; height: 2px; border-radius: 50%; background: var(--border); }
+.e-date { font-size: 0.52rem; color: var(--muted); }
+
+.e-title { font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.6rem; line-height: 1.1; letter-spacing: -0.02em; color: var(--dark); margin-bottom: 0.8rem; }
+.e-title em { font-weight: 300; font-style: italic; color: var(--crimson); }
+.e-deck { font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 0.8rem; line-height: 1.75; color: var(--taupe); margin-bottom: 1rem; }
+.e-rule { width: 2rem; height: 1px; background: var(--border); margin-bottom: 1rem; }
+.e-byline { display: flex; align-items: center; gap: 0.5rem; }
+.e-avatar { width: 22px; height: 22px; border-radius: 50%; background: var(--crimson); flex-shrink: 0; }
+.e-author { font-size: 0.62rem; font-weight: 500; color: var(--dark); }
+.e-role-txt { font-size: 0.55rem; color: var(--muted); margin-top: 1px; }
+
+.e-body-preview {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+.e-body-line { height: 5px; border-radius: 2px; background: #E2DDD8; margin-bottom: 6px; }
+.e-body-line.short { width: 70%; }
+.e-body-line.med { width: 85%; }
+.e-body-line.full { width: 100%; }
+
+/* ─── SPACING SCALE ─── */
+.space-table { background: white; border-radius: 10px; border: 1px solid var(--border); overflow: hidden; margin-bottom: 3rem; }
+.space-row { display: grid; grid-template-columns: 110px 50px 1fr 160px; align-items: center; padding: 0.6rem 1.25rem; border-bottom: 1px solid #F5F2EF; gap: 1rem; }
+.space-row:last-child { border-bottom: none; }
+.space-row:hover { background: #FAFAF9; }
+.sp-token { font-size: 0.62rem; font-family: 'SF Mono', monospace; color: var(--lime-dark); }
+.sp-val { font-size: 0.62rem; color: var(--muted); }
+.sp-bar-wrap { height: 14px; display: flex; align-items: center; }
+.sp-bar { height: 8px; border-radius: 2px; background: var(--crimson); opacity: 0.5; min-width: 2px; }
+.sp-use { font-size: 0.6rem; color: #C8C0B8; font-style: italic; }
+
+/* ─── CONTAINERS ─── */
+.container-viz { background: white; border-radius: 10px; border: 1px solid var(--border); padding: 2rem; margin-bottom: 3rem; position: relative; overflow: hidden; }
+.cv-full { height: 32px; background: #F5F2EF; border-radius: 3px; margin-bottom: 0.5rem; border: 1px solid var(--border); position: relative; display: flex; align-items: center; }
+.cv-inner { position: absolute; top: 0; bottom: 0; background: rgba(140,26,19,0.08); border-left: 2px dashed rgba(140,26,19,0.3); border-right: 2px dashed rgba(140,26,19,0.3); display: flex; align-items: center; justify-content: center; }
+.cv-label { font-size: 0.6rem; font-family: 'SF Mono', monospace; color: var(--crimson); font-weight: 500; }
+.cv-edge { font-size: 0.55rem; color: var(--muted); padding: 0 0.75rem; }
+.cv-desc { font-size: 0.7rem; color: var(--taupe); margin-top: 0.35rem; margin-bottom: 1rem; }
+.cv-desc strong { color: var(--dark); font-weight: 500; }
+
+/* ─── WHITESPACE PHILOSOPHY ─── */
+.ws-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 3rem; }
+@media (max-width: 680px) { .ws-grid { grid-template-columns: 1fr; } }
+.ws-card { background: white; border-radius: 8px; padding: 1.25rem; border: 1px solid var(--border); }
+.ws-card h4 { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dark); margin-bottom: 0.6rem; }
+.ws-card p { font-size: 0.75rem; color: var(--taupe); line-height: 1.7; }
+.ws-card .rule { width: 1.5rem; height: 2px; background: var(--crimson); margin-bottom: 0.75rem; border-radius: 1px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="dot"></div>
+  <h1>Dreamborn Design System</h1>
+  <span class="section-tag">Section 3 of 4 — Spacing & Layout</span>
+</div>
+
+<div class="page">
+
+  <!-- LIVE LAYOUT PREVIEWS -->
+  <div class="section-title mb3" style="margin-bottom:1.25rem">Layout Rhythm <span>— how whitespace behaves in each register</span></div>
+  <div class="preview-split">
+
+    <!-- BRAND -->
+    <div>
+      <div style="font-size:0.62rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#9B8E87;margin-bottom:0.75rem">Brand Register — Dense, dramatic, breathes at scale</div>
+      <div class="mini-brand">
+        <div class="mini-nav-b">
+          <div class="logo-pill"></div>
+          <div class="link-pill"></div>
+          <div class="link-pill"></div>
+          <div class="link-pill"></div>
+          <div class="cta-pill"></div>
+        </div>
+        <div class="mini-hero-b">
+          <div>
+            <div class="b-kicker">Live · Consensus Network</div>
+            <div class="b-hero-h">THE <span>COMPANY</span><br>OS THAT<br>RUNS HERE.</div>
+            <div class="b-hero-sub">Every handoff. Every decision. Cryptographic proof on the global consensus network.</div>
+            <div class="b-hero-cta">See it live →</div>
+          </div>
+        </div>
+        <div class="mini-section-b">
+          <div class="mini-stat">
+            <div class="mini-stat-n">9<span style="font-size:1rem;opacity:0.4">ns</span></div>
+            <div class="mini-stat-l">Consensus precision</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-n green">∞</div>
+            <div class="mini-stat-l">Scale ceiling</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-n">6</div>
+            <div class="mini-stat-l">Active agents</div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:0.75rem;font-size:0.68rem;color:var(--muted);line-height:1.8">
+        <span style="color:#6A9A2C;font-family:'SF Mono',monospace">Hero pad:</span> 5rem top · 4.5rem bottom<br>
+        <span style="color:#6A9A2C;font-family:'SF Mono',monospace">Section pad:</span> 5rem block<br>
+        <span style="color:#6A9A2C;font-family:'SF Mono',monospace">Max width:</span> 980px (wide: 1200px)<br>
+        <span style="color:#6A9A2C;font-family:'SF Mono',monospace">Side pad:</span> 2rem → 1.5rem mobile
+      </div>
+    </div>
+
+    <!-- EDITORIAL -->
+    <div>
+      <div style="font-size:0.62rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#9B8E87;margin-bottom:0.75rem">Editorial Register — Narrow, airy, reader-first</div>
+      <div class="mini-ed">
+        <div class="mini-nav-e">
+          <div class="logo-pill"></div>
+          <div class="link-pill"></div>
+          <div class="link-pill"></div>
+          <div class="link-pill" style="width:40px"></div>
+          <div class="cta-pill"></div>
+        </div>
+        <div class="mini-article">
+          <div class="mini-article-inner">
+            <div class="e-meta-row">
+              <span class="e-cat">Company OS</span>
+              <span class="e-dot"></span>
+              <span class="e-date">April 27, 2026 · 8 min</span>
+            </div>
+            <div class="e-title">Why <em>consensus</em><br>changes everything.</div>
+            <div class="e-deck">The shift isn't technical. It's philosophical. Every handoff becomes a provable fact.</div>
+            <div class="e-rule"></div>
+            <div class="e-byline">
+              <div class="e-avatar"></div>
+              <div>
+                <div class="e-author">Justin King</div>
+                <div class="e-role-txt">Founder, Dreamborn</div>
+              </div>
+            </div>
+            <div class="e-body-preview">
+              <div class="e-body-line full"></div>
+              <div class="e-body-line med"></div>
+              <div class="e-body-line full"></div>
+              <div class="e-body-line short"></div>
+              <div style="height:12px"></div>
+              <div class="e-body-line full"></div>
+              <div class="e-body-line med"></div>
+              <div class="e-body-line full"></div>
+              <div class="e-body-line full"></div>
+              <div class="e-body-line short" style="width:40%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:0.75rem;font-size:0.68rem;color:var(--muted);line-height:1.8">
+        <span style="color:#6A9A2C;font-family:'SF Mono',monospace">Article max-width:</span> 680px (narrow)<br>
+        <span style="color:#6A9A2C;font-family:'SF Mono',monospace">Header pad:</span> 4rem top · 2.5rem bottom<br>
+        <span style="color:#6A9A2C;font-family:'SF Mono',monospace">Line height:</span> 1.8 body · 1.1 display<br>
+        <span style="color:#6A9A2C;font-family:'SF Mono',monospace">Side pad:</span> 2.5rem → 1.5rem mobile
+      </div>
+    </div>
+  </div>
+
+  <!-- WHITESPACE PHILOSOPHY -->
+  <div class="section-title mb3" style="margin-bottom:1.25rem">Whitespace Philosophy <span>— three rules</span></div>
+  <div class="ws-grid">
+    <div class="ws-card">
+      <div class="rule"></div>
+      <h4>Air is not empty</h4>
+      <p>Whitespace is content. A 5rem gap between a headline and body text is a breath — it signals importance. Never compress space to fit more; compress content instead.</p>
+    </div>
+    <div class="ws-card">
+      <div class="rule" style="background:#6A9A2C"></div>
+      <h4>Editorial is narrower than brand</h4>
+      <p>Brand surfaces can run 980–1200px wide — big statements deserve big canvases. Editorial caps at 680px. Reading is a focused act. Never make the reader's eye travel more than 75 characters per line.</p>
+    </div>
+    <div class="ws-card">
+      <div class="rule" style="background:#6B5F54"></div>
+      <h4>Section rhythm is consistent</h4>
+      <p>Every section on brand surfaces uses 5rem block padding. Every article section uses 3rem. The cadence is predictable — the reader knows where they are without reading the nav.</p>
+    </div>
+  </div>
+
+  <!-- SPACING SCALE -->
+  <div class="section-title mb3" style="margin-bottom:1.25rem">Spacing Scale <span>— 4px base unit, used for all margin/padding/gap</span></div>
+  <div class="space-table">
+    <div class="space-row" style="background:#FAFAF9;border-bottom:1px solid #E8E3DE;">
+      <span style="font-size:0.6rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#9B8E87">Token</span>
+      <span style="font-size:0.6rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#9B8E87">Value</span>
+      <span style="font-size:0.6rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#9B8E87">Visual</span>
+      <span style="font-size:0.6rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#9B8E87">Common use</span>
+    </div>
+    <div class="space-row"><span class="sp-token">--db-space-1</span><span class="sp-val">4px</span><div class="sp-bar-wrap"><div class="sp-bar" style="width:4px"></div></div><span class="sp-use">Icon gap, tight stacking</span></div>
+    <div class="space-row"><span class="sp-token">--db-space-2</span><span class="sp-val">8px</span><div class="sp-bar-wrap"><div class="sp-bar" style="width:8px"></div></div><span class="sp-use">Badge padding, inline spacing</span></div>
+    <div class="space-row"><span class="sp-token">--db-space-3</span><span class="sp-val">12px</span><div class="sp-bar-wrap"><div class="sp-bar" style="width:12px"></div></div><span class="sp-use">Button padding, card gap</span></div>
+    <div class="space-row"><span class="sp-token">--db-space-4</span><span class="sp-val">16px</span><div class="sp-bar-wrap"><div class="sp-bar" style="width:16px"></div></div><span class="sp-use">Input padding, label→field</span></div>
+    <div class="space-row"><span class="sp-token">--db-space-6</span><span class="sp-val">24px</span><div class="sp-bar-wrap"><div class="sp-bar" style="width:24px"></div></div><span class="sp-use">Card padding, grid gap</span></div>
+    <div class="space-row"><span class="sp-token">--db-space-8</span><span class="sp-val">32px</span><div class="sp-bar-wrap"><div class="sp-bar" style="width:32px"></div></div><span class="sp-use">Section internal gap, pull quote indent</span></div>
+    <div class="space-row"><span class="sp-token">--db-space-12</span><span class="sp-val">48px</span><div class="sp-bar-wrap"><div class="sp-bar" style="width:48px"></div></div><span class="sp-use">Below article header, between major blocks</span></div>
+    <div class="space-row"><span class="sp-token">--db-space-16</span><span class="sp-val">64px</span><div class="sp-bar-wrap"><div class="sp-bar" style="width:64px"></div></div><span class="sp-use">Section padding (editorial)</span></div>
+    <div class="space-row"><span class="sp-token">--db-space-20</span><span class="sp-val">80px</span><div class="sp-bar-wrap"><div class="sp-bar" style="width:80px"></div></div><span class="sp-use">Section padding (brand)</span></div>
+    <div class="space-row"><span class="sp-token">--db-space-32</span><span class="sp-val">128px</span><div class="sp-bar-wrap"><div class="sp-bar" style="width:100%;background:rgba(140,26,19,0.15);border:1px dashed rgba(140,26,19,0.3);border-radius:2px"></div></div><span class="sp-use">Hero vertical padding, full-bleed gaps</span></div>
+  </div>
+
+  <!-- CONTAINERS -->
+  <div class="section-title mb3" style="margin-bottom:1.25rem">Container System <span>— three widths, one side padding</span></div>
+  <div class="container-viz">
+
+    <div style="font-size:0.58rem;color:#9B8E87;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.5rem">Viewport (full width)</div>
+    <div class="cv-full" style="background:#F0EDE9">
+      <span class="cv-edge" style="font-size:0.55rem;color:#C8C0B8">←</span>
+      <div class="cv-inner" style="left:8%;right:8%"><span class="cv-label">wide · 1200px · .db-container--wide</span></div>
+      <span class="cv-edge" style="margin-left:auto;font-size:0.55rem;color:#C8C0B8">→</span>
+    </div>
+    <div class="cv-desc"><strong>Wide</strong> — product sections, full-bleed feature blocks, cockpit dashboard</div>
+
+    <div class="cv-full">
+      <span class="cv-edge">←</span>
+      <div class="cv-inner" style="left:14%;right:14%;background:rgba(140,26,19,0.06);border-color:rgba(140,26,19,0.25)"><span class="cv-label">default · 980px · .db-container</span></div>
+      <span class="cv-edge" style="margin-left:auto">→</span>
+    </div>
+    <div class="cv-desc"><strong>Default</strong> — homepage, marketing pages, most brand surfaces. Comfortable at 13"+ screens.</div>
+
+    <div class="cv-full">
+      <span class="cv-edge">←</span>
+      <div class="cv-inner" style="left:28%;right:28%;background:rgba(106,154,44,0.06);border-color:rgba(106,154,44,0.3)"><span class="cv-label">narrow · 680px · .db-container--narrow</span></div>
+      <span class="cv-edge" style="margin-left:auto">→</span>
+    </div>
+    <div class="cv-desc" style="margin-bottom:0"><strong>Narrow</strong> — all editorial register content. Blog articles, newsletters, long-form. Max ~72 chars/line for Dreamborn body text.</div>
+  </div>
+
+</div>
+</body>
+</html>
