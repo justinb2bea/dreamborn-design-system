@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dreamborn — Typography System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --crimson: #8C1A13; --lime: #8DC63F; --lime-dark: #6A9A2C;
+  --taupe: #6B5F54; --warm: #FAF8F5; --dark: #0F0B0A;
+  --border: #E2DDD8; --muted: #9B8E87; --bg: #EDEAE6;
+}
+body { background: var(--bg); font-family: 'DM Sans', sans-serif; color: var(--dark); padding-bottom: 5rem; }
+
+.header { background: var(--dark); padding: 1.1rem 2.5rem; display: flex; align-items: center; gap: 1rem; }
+.header h1 { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+.header .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); flex-shrink: 0; }
+.header .section-tag { margin-left: auto; font-size: 0.6rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.3); }
+
+.page { max-width: 1040px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+
+.section-title { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #9B8E87; margin-bottom: 1.25rem; padding-bottom: 0.6rem; border-bottom: 1px solid #D8D3CE; display: flex; align-items: center; gap: 0.75rem; }
+.section-title span { color: #C8C0B8; font-weight: 400; }
+.section-gap { margin-bottom: 3rem; }
+
+/* ─── REGISTER SPLIT ─── */
+.reg-split { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+@media (max-width: 720px) { .reg-split { grid-template-columns: 1fr; } }
+
+/* Brand Panel */
+.panel-brand { background: var(--dark); border-radius: 12px; overflow: hidden; }
+.panel-brand .reg-header { padding: 0.8rem 1.4rem; border-bottom: 1px solid #2e1f1c; display: flex; justify-content: space-between; align-items: center; }
+.panel-brand .reg-header h3 { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+.panel-brand .reg-badge { font-size: 0.58rem; padding: 0.2rem 0.55rem; border-radius: 20px; background: rgba(141,198,63,0.1); color: var(--lime); font-weight: 500; letter-spacing: 0.08em; }
+
+/* Editorial Panel */
+.panel-ed { background: white; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+.panel-ed .reg-header { padding: 0.8rem 1.4rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.panel-ed .reg-header h3 { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.panel-ed .reg-badge { font-size: 0.58rem; padding: 0.2rem 0.55rem; border-radius: 20px; background: rgba(107,95,84,0.07); color: var(--taupe); font-weight: 500; letter-spacing: 0.08em; }
+
+/* ─── TYPE SPECIMENS ─── */
+.specimen-list { padding: 1.25rem 1.4rem; display: flex; flex-direction: column; gap: 0; }
+.specimen-row { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; flex-direction: column; gap: 0.25rem; }
+.specimen-row:last-child { border-bottom: none; }
+.spec-meta { font-family: 'DM Sans', sans-serif; font-size: 0.58rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.25); display: flex; gap: 1rem; flex-wrap: wrap; }
+.spec-meta .spec-token { color: rgba(141,198,63,0.5); font-family: 'SF Mono', monospace; }
+
+.specimen-row-ed { padding: 1rem 0; border-bottom: 1px solid #F0EDE9; display: flex; flex-direction: column; gap: 0.25rem; }
+.specimen-row-ed:last-child { border-bottom: none; }
+.spec-meta-ed { font-family: 'DM Sans', sans-serif; font-size: 0.58rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #C8C0B8; display: flex; gap: 1rem; flex-wrap: wrap; }
+.spec-meta-ed .spec-token { color: var(--lime-dark); font-family: 'SF Mono', monospace; opacity: 0.7; }
+
+/* Brand type styles */
+.b-display-xl { font-family: 'Bebas Neue', sans-serif; font-size: 4.5rem; line-height: 0.92; letter-spacing: 0.03em; color: white; }
+.b-display-xl span { color: var(--crimson); }
+.b-display-lg { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; line-height: 0.95; letter-spacing: 0.03em; color: white; }
+.b-display-md { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; line-height: 1; letter-spacing: 0.04em; color: white; }
+.b-subhead { font-family: 'Lora', serif; font-style: italic; font-size: 1.05rem; line-height: 1.55; color: rgba(255,255,255,0.55); }
+.b-label { font-family: 'DM Sans', sans-serif; font-size: 0.62rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lime); }
+.b-body { font-family: 'Lora', serif; font-style: italic; font-size: 0.88rem; line-height: 1.75; color: rgba(255,255,255,0.45); max-width: 320px; }
+.b-mono { font-family: 'SF Mono', monospace; font-size: 0.72rem; color: rgba(141,198,63,0.8); }
+.b-stat { font-family: 'Bebas Neue', sans-serif; font-size: 3.2rem; line-height: 1; color: var(--crimson); letter-spacing: 0.02em; }
+.b-stat-label { font-family: 'DM Sans', sans-serif; font-size: 0.62rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-top: 0.2rem; }
+
+/* Editorial type styles */
+.e-display-xl { font-family: 'Fraunces', serif; font-weight: 700; font-size: 3rem; line-height: 1.05; letter-spacing: -0.02em; color: var(--dark); }
+.e-display-xl em { font-weight: 300; font-style: italic; color: var(--crimson); }
+.e-display-lg { font-family: 'Fraunces', serif; font-weight: 700; font-size: 2rem; line-height: 1.1; letter-spacing: -0.02em; color: var(--dark); }
+.e-display-lg em { font-weight: 300; font-style: italic; }
+.e-display-md { font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.35rem; line-height: 1.25; letter-spacing: -0.01em; color: var(--dark); }
+.e-subhead { font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 300; line-height: 1.75; color: var(--taupe); }
+.e-label { font-family: 'DM Sans', sans-serif; font-size: 0.62rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lime-dark); }
+.e-body { font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 300; line-height: 1.8; color: var(--taupe); max-width: 340px; }
+.e-pullquote { font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; font-size: 1.15rem; line-height: 1.55; color: var(--dark); border-left: 2px solid var(--crimson); padding-left: 1rem; }
+.e-caption { font-family: 'DM Sans', sans-serif; font-size: 0.7rem; font-weight: 400; color: #9B8E87; font-style: italic; }
+
+/* ─── TYPE SCALE TABLE ─── */
+.scale-table { background: white; border-radius: 10px; border: 1px solid var(--border); overflow: hidden; margin-bottom: 3rem; }
+.scale-row { display: grid; grid-template-columns: 100px 80px 1fr; align-items: center; padding: 0.65rem 1.25rem; border-bottom: 1px solid #F5F2EF; gap: 1rem; }
+.scale-row:last-child { border-bottom: none; }
+.scale-row:hover { background: #FAFAF9; }
+.scale-step { font-size: 0.62rem; font-family: 'SF Mono', monospace; color: var(--lime-dark); font-weight: 500; }
+.scale-px { font-size: 0.62rem; color: var(--muted); }
+.scale-sample { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--dark); line-height: 1.2; }
+.scale-use { font-size: 0.58rem; color: #C8C0B8; font-style: italic; text-align: right; }
+.scale-row { grid-template-columns: 110px 50px 1fr auto; }
+
+/* ─── WEIGHT SHOWCASE ─── */
+.weight-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 3rem; }
+@media (max-width: 640px) { .weight-grid { grid-template-columns: repeat(2, 1fr); } }
+.weight-card { background: white; border-radius: 8px; padding: 1.2rem; border: 1px solid var(--border); }
+.weight-sample { font-family: 'Fraunces', serif; font-size: 2rem; line-height: 1; color: var(--dark); margin-bottom: 0.6rem; }
+.weight-label { font-size: 0.62rem; font-family: 'SF Mono', monospace; color: var(--muted); }
+.weight-use { font-size: 0.6rem; color: #C8C0B8; margin-top: 0.25rem; }
+
+/* ─── FONT PAIRING CALLOUT ─── */
+.pairing-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 3rem; }
+.pairing-cell { background: white; padding: 1.5rem; }
+.pairing-cell h4 { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; }
+.pairing-name { font-size: 1.4rem; color: var(--dark); margin-bottom: 0.2rem; }
+.pairing-use { font-size: 0.72rem; color: var(--taupe); line-height: 1.6; }
+.pairing-specimen { font-size: 0.78rem; color: #C8C0B8; margin-top: 0.5rem; font-style: italic; }
+.pairing-note { font-size: 0.65rem; color: var(--muted); margin-top: 0.4rem; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="dot"></div>
+  <h1>Dreamborn Design System</h1>
+  <span class="section-tag">Section 2 of 4 — Typography</span>
+</div>
+
+<div class="page">
+
+  <!-- FONT PAIRINGS -->
+  <div class="section-title section-gap" style="margin-bottom:1.25rem">Font Pairings <span>— one pairing per register, Google Fonts</span></div>
+  <div class="pairing-strip">
+    <div class="pairing-cell">
+      <h4>Register: Brand</h4>
+      <div class="pairing-name" style="font-family:'Bebas Neue',sans-serif;letter-spacing:0.05em">Bebas Neue</div>
+      <div class="pairing-use">Display headlines, hero titles, stats, campaign type. All caps, architectural, zero-noise.</div>
+      <div class="pairing-specimen" style="font-family:'Lora',serif;font-size:0.88rem">paired with <em>Lora</em> — warm italic serif for subheads + pull quotes</div>
+      <div class="pairing-note">DM Sans handles all UI chrome (nav, buttons, labels, badges) in both registers.</div>
+    </div>
+    <div class="pairing-cell">
+      <h4>Register: Editorial</h4>
+      <div class="pairing-name" style="font-family:'Fraunces',serif;font-weight:700;letter-spacing:-0.01em">Fraunces</div>
+      <div class="pairing-use">Article headlines, section titles, pull quotes. Bold/italic weight contrast creates editorial rhythm.</div>
+      <div class="pairing-specimen" style="font-family:'DM Sans',sans-serif;font-weight:300;font-size:0.88rem">paired with DM Sans — clean, friendly, legible body + UI</div>
+      <div class="pairing-note">Fraunces optical sizing (opsz) shifts character at small sizes — use opsz 9–18 for body, 24+ for display.</div>
+    </div>
+  </div>
+
+  <!-- TYPE SPECIMENS -->
+  <div class="section-title section-gap" style="margin-bottom:1.25rem">Type Specimens <span>— same content, both registers</span></div>
+  <div class="reg-split section-gap">
+
+    <!-- BRAND -->
+    <div class="panel-brand">
+      <div class="reg-header">
+        <h3>Brand Register</h3>
+        <span class="reg-badge">Bebas + Lora</span>
+      </div>
+      <div class="specimen-list">
+        <div class="specimen-row">
+          <div class="spec-meta"><span>Display XL</span><span class="spec-token">--db-text-7xl · Bebas</span></div>
+          <div class="b-display-xl">THE <span>COMPANY</span><br>RUNS HERE.</div>
+        </div>
+        <div class="specimen-row">
+          <div class="spec-meta"><span>Display LG</span><span class="spec-token">--db-text-5xl · Bebas</span></div>
+          <div class="b-display-lg">CONSENSUS<br>BY DESIGN.</div>
+        </div>
+        <div class="specimen-row">
+          <div class="spec-meta"><span>Display MD</span><span class="spec-token">--db-text-3xl · Bebas</span></div>
+          <div class="b-display-md">SIX THINGS YOU CANNOT REPLICATE.</div>
+        </div>
+        <div class="specimen-row">
+          <div class="spec-meta"><span>Subhead / Pull Quote</span><span class="spec-token">Lora italic · 1rem</span></div>
+          <div class="b-subhead">Every handoff. Every decision. Cryptographic proof on the global consensus network.</div>
+        </div>
+        <div class="specimen-row">
+          <div class="spec-meta"><span>Label / Kicker</span><span class="spec-token">DM Sans 600 · 0.62rem · +0.2em</span></div>
+          <div class="b-label">Live · Consensus Network · roles.developer</div>
+        </div>
+        <div class="specimen-row">
+          <div class="spec-meta"><span>Body Copy</span><span class="spec-token">Lora italic · 0.88rem</span></div>
+          <div class="b-body">Built on consensus. Grown from intention. The company operating system that makes every decision visible and provable.</div>
+        </div>
+        <div class="specimen-row">
+          <div class="spec-meta"><span>Mono / Code</span><span class="spec-token">SF Mono · 0.72rem</span></div>
+          <div class="b-mono">task.complete · roles.developer · 0.0.8730503</div>
+        </div>
+        <div class="specimen-row" style="display:flex;gap:2rem;align-items:flex-start">
+          <div>
+            <div class="spec-meta"><span>Stat Number</span><span class="spec-token">Bebas · 3.2rem</span></div>
+            <div class="b-stat">9<span style="font-size:1.8rem;color:rgba(255,255,255,0.3)">ns</span></div>
+            <div class="b-stat-label">Consensus precision</div>
+          </div>
+          <div>
+            <div class="spec-meta"><span></span></div>
+            <div class="b-stat" style="color:#8DC63F">∞</div>
+            <div class="b-stat-label">Scale ceiling</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EDITORIAL -->
+    <div class="panel-ed">
+      <div class="reg-header">
+        <h3>Editorial Register</h3>
+        <span class="reg-badge">Fraunces + DM Sans</span>
+      </div>
+      <div class="specimen-list" style="background:white">
+        <div class="specimen-row-ed">
+          <div class="spec-meta-ed"><span>Display XL</span><span class="spec-token">--db-text-5xl · Fraunces 700</span></div>
+          <div class="e-display-xl">Why <em>consensus</em><br>changes everything.</div>
+        </div>
+        <div class="specimen-row-ed">
+          <div class="spec-meta-ed"><span>Display LG</span><span class="spec-token">--db-text-3xl · Fraunces 700/300i</span></div>
+          <div class="e-display-lg">How <em>Dreamborn</em> was<br>built to last.</div>
+        </div>
+        <div class="specimen-row-ed">
+          <div class="spec-meta-ed"><span>Display MD</span><span class="spec-token">--db-text-2xl · Fraunces 700</span></div>
+          <div class="e-display-md">The infrastructure underneath your decisions.</div>
+        </div>
+        <div class="specimen-row-ed">
+          <div class="spec-meta-ed"><span>Subhead / Deck</span><span class="spec-token">DM Sans 300 · 1rem · leading-7</span></div>
+          <div class="e-subhead">The shift isn't technical. It's philosophical. Every handoff becomes a provable fact, not a hope.</div>
+        </div>
+        <div class="specimen-row-ed">
+          <div class="spec-meta-ed"><span>Label / Category</span><span class="spec-token">DM Sans 500 · 0.62rem · +0.18em</span></div>
+          <div class="e-label">Company OS · April 2026 · 8 min read</div>
+        </div>
+        <div class="specimen-row-ed">
+          <div class="spec-meta-ed"><span>Body Copy</span><span class="spec-token">DM Sans 300 · 0.9rem · leading-7</span></div>
+          <div class="e-body">When every agent claim, every task completion, and every blocked decision is a message on a global consensus network, something fundamental shifts. You stop trusting the system and start being able to verify it.</div>
+        </div>
+        <div class="specimen-row-ed">
+          <div class="spec-meta-ed"><span>Pull Quote</span><span class="spec-token">Fraunces 300i · 1.15rem</span></div>
+          <div class="e-pullquote">"You stop trusting the system and start being able to verify it."</div>
+        </div>
+        <div class="specimen-row-ed">
+          <div class="spec-meta-ed"><span>Caption</span><span class="spec-token">DM Sans 400i · 0.7rem</span></div>
+          <div class="e-caption">Quinn claiming a developer task on roles.developer — April 27, 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRAUNCES WEIGHT CONTRAST -->
+  <div class="section-title section-gap" style="margin-bottom:1.25rem">Fraunces Weight Contrast <span>— the editorial register's core technique</span></div>
+  <div class="weight-grid section-gap">
+    <div class="weight-card">
+      <div class="weight-sample" style="font-weight:700">Bold</div>
+      <div class="weight-label">font-weight: 700</div>
+      <div class="weight-use">Article titles, section heads, strong emphasis in body</div>
+    </div>
+    <div class="weight-card">
+      <div class="weight-sample" style="font-weight:300;font-style:italic">Light It</div>
+      <div class="weight-label">font-weight: 300, italic</div>
+      <div class="weight-use">Soft emphasis within headlines. The italic "em" technique.</div>
+    </div>
+    <div class="weight-card">
+      <div class="weight-sample" style="font-weight:700;color:#8C1A13">Bold Crim</div>
+      <div class="weight-label">700 + crimson color</div>
+      <div class="weight-use">Feature word in headline — one per title maximum</div>
+    </div>
+    <div class="weight-card">
+      <div class="weight-sample" style="font-weight:300">Light</div>
+      <div class="weight-label">font-weight: 300</div>
+      <div class="weight-use">Pull quotes, epigraphs, large-format body text at 1.25rem+</div>
+    </div>
+  </div>
+
+  <!-- TYPE SCALE -->
+  <div class="section-title section-gap" style="margin-bottom:1.25rem">Type Scale <span>— shared across both registers</span></div>
+  <div class="scale-table section-gap">
+    <div class="scale-row" style="background:#FAFAF9;border-bottom:1px solid #E8E3DE;">
+      <span style="font-size:0.6rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#9B8E87">Token</span>
+      <span style="font-size:0.6rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#9B8E87">Size</span>
+      <span style="font-size:0.6rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#9B8E87">Sample</span>
+      <span style="font-size:0.6rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#9B8E87">Use</span>
+    </div>
+    <div class="scale-row"><span class="scale-step">--db-text-xs</span><span class="scale-px">10px</span><div class="scale-sample" style="font-size:0.625rem;letter-spacing:0.16em;text-transform:uppercase;font-weight:600">LIVE · CONSENSUS NETWORK</div><span class="scale-use">Labels, badges, nav links</span></div>
+    <div class="scale-row"><span class="scale-step">--db-text-sm</span><span class="scale-px">12px</span><div class="scale-sample" style="font-size:0.75rem">Agent ID · 0.0.8730503 · topic badge</div><span class="scale-use">Captions, mono, timestamps</span></div>
+    <div class="scale-row"><span class="scale-step">--db-text-base</span><span class="scale-px">14px</span><div class="scale-sample" style="font-size:0.875rem">The consensus network makes every decision visible.</div><span class="scale-use">Default body, UI chrome</span></div>
+    <div class="scale-row"><span class="scale-step">--db-text-md</span><span class="scale-px">16px</span><div class="scale-sample" style="font-size:1rem">Built on consensus. Grown from intention.</div><span class="scale-use">Body large, subheads</span></div>
+    <div class="scale-row"><span class="scale-step">--db-text-lg</span><span class="scale-px">18px</span><div class="scale-sample" style="font-size:1.125rem;font-style:italic;font-family:'Lora',serif">Every handoff. Every decision.</div><span class="scale-use">Lead paragraphs, editorial decks</span></div>
+    <div class="scale-row"><span class="scale-step">--db-text-xl</span><span class="scale-px">22px</span><div class="scale-sample" style="font-size:1.375rem;font-family:'Fraunces',serif;font-style:italic;font-weight:300">"You stop trusting and start verifying."</div><span class="scale-use">Pull quotes</span></div>
+    <div class="scale-row"><span class="scale-step">--db-text-2xl</span><span class="scale-px">28px</span><div class="scale-sample" style="font-size:1.75rem;font-family:'Fraunces',serif;font-weight:700;letter-spacing:-0.02em">The infrastructure underneath.</div><span class="scale-use">Section heads (editorial)</span></div>
+    <div class="scale-row"><span class="scale-step">--db-text-3xl</span><span class="scale-px">36px</span><div class="scale-sample" style="font-size:2.25rem;font-family:'Fraunces',serif;font-weight:700;letter-spacing:-0.02em">Why consensus changes everything.</div><span class="scale-use">H2 (editorial), Display MD (brand)</span></div>
+    <div class="scale-row"><span class="scale-step">--db-text-5xl</span><span class="scale-px">64px</span><div class="scale-sample" style="font-size:3.2rem;font-family:'Bebas Neue',sans-serif;letter-spacing:0.03em;line-height:1">THE COMPANY OS.</div><span class="scale-use">Hero heads (brand)</span></div>
+    <div class="scale-row"><span class="scale-step">--db-text-7xl</span><span class="scale-px">112px</span><div class="scale-sample" style="font-size:4.5rem;font-family:'Bebas Neue',sans-serif;letter-spacing:0.03em;line-height:0.95;color:#8C1A13">DREAMBORN</div><span class="scale-use">Campaign, OOH, full-bleed hero</span></div>
+  </div>
+
+</div>
+</body>
+</html>
