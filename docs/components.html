@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dreamborn — Components</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lora:ital,wght@0,400;1,400;1,600&family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --crimson: #8C1A13; --crimson-h: #6B130E;
+  --lime: #8DC63F; --lime-dark: #6A9A2C;
+  --taupe: #6B5F54; --warm: #FAF8F5; --dark: #0F0B0A;
+  --border: #E2DDD8; --muted: #9B8E87;
+}
+body { background: #EDEAE6; font-family: 'DM Sans', sans-serif; color: var(--dark); padding-bottom: 6rem; }
+
+.header { background: var(--dark); padding: 1.1rem 2.5rem; display: flex; align-items: center; gap: 1rem; }
+.header h1 { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+.header .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); flex-shrink: 0; }
+.header .section-tag { margin-left: auto; font-size: 0.6rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.3); }
+
+.page { max-width: 1040px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+.section-title { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #9B8E87; margin: 2.5rem 0 1.25rem; padding-bottom: 0.6rem; border-bottom: 1px solid #D8D3CE; display: flex; align-items: center; gap: 0.75rem; }
+.section-title:first-child { margin-top: 0; }
+.section-title span { color: #C8C0B8; font-weight: 400; }
+.section-title .tag { margin-left: auto; font-size: 0.58rem; padding: 0.15rem 0.55rem; border-radius: 10px; font-weight: 500; letter-spacing: 0.08em; }
+.tag-both { background: rgba(107,95,84,0.1); color: var(--taupe); }
+.tag-brand { background: rgba(141,198,63,0.1); color: var(--lime-dark); }
+.tag-editorial { background: rgba(140,26,19,0.07); color: var(--crimson); }
+
+/* COMPONENT ROW */
+.comp-row { display: flex; align-items: flex-start; gap: 2rem; margin-bottom: 2rem; flex-wrap: wrap; }
+.comp-preview { flex: 1; min-width: 260px; }
+.comp-spec { width: 200px; flex-shrink: 0; }
+.comp-spec-title { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+.comp-spec-row { font-size: 0.65rem; color: var(--taupe); line-height: 1.9; }
+.comp-spec-row code { font-family: 'SF Mono', monospace; font-size: 0.58rem; color: var(--lime-dark); background: rgba(106,154,44,0.07); padding: 0.1rem 0.3rem; border-radius: 3px; }
+
+/* ─── SHARED COMPONENTS ─── */
+
+/* BUTTONS */
+.btn-row { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; padding: 1.5rem; background: white; border-radius: 10px; border: 1px solid var(--border); }
+.db-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.55rem 1.1rem; border-radius: 4px; font-family: 'DM Sans', sans-serif; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; border: 1px solid transparent; transition: all 0.18s; text-decoration: none; }
+.db-btn--primary { background: var(--crimson); color: white; border-color: var(--crimson); }
+.db-btn--primary:hover { background: var(--crimson-h); }
+.db-btn--ghost { background: transparent; color: var(--dark); border-color: var(--border); }
+.db-btn--ghost:hover { border-color: var(--taupe); }
+.db-btn--accent { background: rgba(141,198,63,0.08); color: var(--lime-dark); border-color: rgba(141,198,63,0.3); }
+.db-btn--accent:hover { background: var(--lime); color: white; border-color: var(--lime); }
+.db-btn--dark { background: transparent; color: rgba(255,255,255,0.7); border-color: rgba(255,255,255,0.18); }
+.db-btn--dark:hover { border-color: rgba(255,255,255,0.5); color: white; }
+.btn-divider { width: 1px; height: 24px; background: var(--border); }
+
+/* BADGES */
+.badge-row { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; padding: 1.25rem 1.5rem; background: white; border-radius: 10px; border: 1px solid var(--border); }
+.live-badge { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.85rem; border-radius: 999px; background: rgba(141,198,63,0.08); border: 1px solid rgba(141,198,63,0.28); font-family: 'SF Mono', monospace; font-size: 0.62rem; color: var(--lime-dark); }
+.live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); flex-shrink: 0; animation: pulse 1.5s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.3;transform:scale(.7)} }
+.topic-badge { display: inline-block; font-family: 'SF Mono', monospace; font-size: 0.62rem; background: rgba(141,198,63,0.06); border: 1px solid rgba(141,198,63,0.25); color: var(--lime-dark); border-radius: 4px; padding: 0.18rem 0.5rem; }
+.status-dot-green { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.65rem; font-family: 'DM Sans', sans-serif; color: var(--taupe); }
+.status-dot-green::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); flex-shrink: 0; }
+.status-dot-amber::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #C9963A; flex-shrink: 0; }
+.status-dot-amber { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.65rem; font-family: 'DM Sans', sans-serif; color: var(--taupe); }
+.cat-pill { display: inline-block; font-family: 'DM Sans', sans-serif; font-size: 0.6rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.22rem 0.65rem; border-radius: 999px; border: 1px solid var(--border); color: var(--taupe); background: white; }
+
+/* CARDS */
+.card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 0.5rem; }
+@media (max-width: 680px) { .card-grid { grid-template-columns: 1fr; } }
+.db-card { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; }
+.db-card--feature { background: var(--warm); border-color: var(--border); }
+.db-card--dark { background: #1a100e; border-color: #2e1f1c; }
+.card-kicker { font-size: 0.58rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lime-dark); margin-bottom: 0.5rem; }
+.card-kicker-d { font-size: 0.58rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--lime); margin-bottom: 0.5rem; }
+.card-title { font-size: 0.9rem; font-weight: 600; color: var(--dark); line-height: 1.35; }
+.card-title-d { font-family: 'Bebas Neue', sans-serif; font-size: 1.25rem; color: white; letter-spacing: 0.03em; line-height: 1; }
+.card-body { font-size: 0.75rem; color: var(--taupe); line-height: 1.65; margin-top: 0.5rem; font-weight: 300; }
+.card-body-d { font-family: 'Lora', serif; font-style: italic; font-size: 0.72rem; color: rgba(255,255,255,0.4); line-height: 1.6; margin-top: 0.5rem; }
+.card-footer-row { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--border); }
+.card-footer-row-d { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid #2e1f1c; }
+.card-meta { font-size: 0.62rem; color: var(--muted); }
+.card-meta-d { font-size: 0.62rem; color: rgba(255,255,255,0.25); }
+.card-link { font-size: 0.62rem; font-weight: 500; color: var(--crimson); text-decoration: none; letter-spacing: 0.04em; }
+.card-link-d { font-size: 0.62rem; font-weight: 500; color: var(--lime); text-decoration: none; letter-spacing: 0.04em; }
+
+/* ─── BRAND COMPONENTS ─── */
+
+/* HERO SECTION */
+.hero-demo {
+  background: var(--dark);
+  border-radius: 12px;
+  padding: 4rem 3rem 3.5rem;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+.hero-orb1 { position: absolute; right: -60px; top: -60px; width: 260px; height: 260px; border-radius: 50%; background: rgba(140,26,19,0.22); pointer-events: none; }
+.hero-orb2 { position: absolute; right: 70px; top: -10px; width: 100px; height: 100px; border-radius: 50%; background: rgba(141,198,63,0.14); pointer-events: none; }
+.hero-orb3 { position: absolute; left: -40px; bottom: -40px; width: 180px; height: 180px; border-radius: 50%; background: rgba(107,95,84,0.1); pointer-events: none; }
+.hero-kicker { font-family: 'DM Sans', sans-serif; font-size: 0.62rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lime); margin-bottom: 1.25rem; position: relative; z-index: 1; }
+.hero-h { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.8rem, 6vw, 4.5rem); line-height: 0.92; letter-spacing: 0.03em; color: white; position: relative; z-index: 1; }
+.hero-h .c { color: var(--crimson); }
+.hero-h .l { color: var(--lime); }
+.hero-sub { font-family: 'Lora', serif; font-style: italic; font-size: 1rem; color: rgba(255,255,255,0.45); line-height: 1.65; margin-top: 1.25rem; max-width: 360px; position: relative; z-index: 1; }
+.hero-cta-row { display: flex; align-items: center; gap: 0.75rem; margin-top: 2rem; position: relative; z-index: 1; flex-wrap: wrap; }
+
+/* TERMINAL */
+.terminal-demo { background: #1c1110; border: 1px solid #3a2420; color: #c8bfba; border-radius: 8px; padding: 1.25rem 1.5rem; font-family: 'SF Mono', monospace; font-size: 0.72rem; line-height: 2.1; overflow-x: auto; margin-bottom: 0.5rem; }
+.t-lime { color: #8DC63F; } .t-crim { color: #c4352b; } .t-gold { color: #c9963a; } .t-dim { color: #5a4540; }
+
+/* STAT BLOCK */
+.stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; background: #1a100e; border-radius: 10px; overflow: hidden; border: 1px solid #2e1f1c; margin-bottom: 0.5rem; }
+.stat-cell { padding: 1.5rem; border-right: 1px solid #2e1f1c; }
+.stat-cell:last-child { border-right: none; }
+.stat-n { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; line-height: 1; }
+.stat-n.cr { color: var(--crimson); }
+.stat-n.lm { color: var(--lime); }
+.stat-n.wh { color: white; }
+.stat-l { font-family: 'DM Sans', sans-serif; font-size: 0.58rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.25); margin-top: 0.3rem; }
+
+/* AGENT CHIP */
+.agent-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; margin-bottom: 0.5rem; }
+.agent-chip { display: flex; align-items: flex-start; gap: 0.7rem; background: var(--warm); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem 0.9rem; }
+.agent-dot-g { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); flex-shrink: 0; margin-top: 0.3rem; animation: pulse 1.5s ease-in-out infinite; }
+.agent-dot-a { width: 7px; height: 7px; border-radius: 50%; background: #C9963A; flex-shrink: 0; margin-top: 0.3rem; }
+.agent-name { font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.82rem; color: var(--crimson); }
+.agent-sub { font-family: 'SF Mono', monospace; font-size: 0.6rem; color: var(--muted); margin-top: 0.15rem; line-height: 1.5; }
+
+/* ─── EDITORIAL COMPONENTS ─── */
+
+/* ARTICLE HEADER */
+.article-header-demo { background: var(--warm); border-radius: 12px; padding: 3rem 3rem 2rem; border: 1px solid var(--border); margin-bottom: 0.5rem; max-width: 680px; }
+.ah-meta { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.ah-cat { font-family: 'DM Sans', sans-serif; font-size: 0.62rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lime-dark); }
+.ah-sep { font-size: 0.55rem; color: var(--border); }
+.ah-date { font-family: 'DM Sans', sans-serif; font-size: 0.62rem; color: var(--muted); }
+.ah-read { font-family: 'DM Sans', sans-serif; font-size: 0.62rem; color: #C8C0B8; }
+.ah-title { font-family: 'Fraunces', serif; font-weight: 700; font-size: 2.25rem; line-height: 1.08; letter-spacing: -0.02em; color: var(--dark); }
+.ah-title em { font-weight: 300; font-style: italic; color: var(--crimson); }
+.ah-deck { font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 1rem; line-height: 1.75; color: var(--taupe); margin-top: 1rem; }
+.ah-rule { width: 2.5rem; height: 1px; background: var(--border); margin: 1.75rem 0; }
+.ah-byline { display: flex; align-items: center; gap: 0.75rem; }
+.ah-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--crimson); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: 'DM Sans', sans-serif; font-size: 0.65rem; font-weight: 600; color: white; }
+.ah-name { font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 500; color: var(--dark); }
+.ah-role { font-family: 'DM Sans', sans-serif; font-size: 0.65rem; color: var(--muted); margin-top: 2px; }
+
+/* PULL QUOTE */
+.pq-demo { max-width: 560px; padding: 1.5rem 2rem; border-left: 2px solid var(--crimson); background: white; border-radius: 0 8px 8px 0; margin-bottom: 0.5rem; }
+.pq-text { font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; font-size: 1.25rem; line-height: 1.55; color: var(--dark); }
+.pq-attr { margin-top: 0.75rem; font-family: 'DM Sans', sans-serif; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+
+/* CIRCLE FRAME */
+.circle-frame-demo { display: flex; gap: 2rem; align-items: center; padding: 1.5rem; background: var(--warm); border-radius: 10px; border: 1px solid var(--border); margin-bottom: 0.5rem; flex-wrap: wrap; }
+.cf-item { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+.cf-inner { border-radius: 50%; overflow: hidden; }
+.cf-ring { position: absolute; inset: -8px; border-radius: 50%; border: 1.5px solid var(--lime); opacity: 0.6; pointer-events: none; }
+.cf-avatar-lg { width: 72px; height: 72px; background: var(--crimson); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'DM Sans', sans-serif; font-size: 1.2rem; font-weight: 600; color: white; }
+.cf-avatar-sm { width: 44px; height: 44px; background: var(--taupe); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'DM Sans', sans-serif; font-size: 0.78rem; font-weight: 600; color: white; }
+.cf-img { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #4A5828, #8DC63F); }
+.cf-label { font-size: 0.65rem; color: var(--taupe); margin-top: 0.5rem; text-align: center; font-family: 'DM Sans', sans-serif; }
+
+/* NAV */
+.nav-demo { background: white; border-bottom: 1px solid var(--border); padding: 0.85rem 2rem; display: flex; align-items: center; gap: 1.5rem; border-radius: 10px 10px 0 0; border: 1px solid var(--border); }
+.nav-logo-pill { width: 80px; height: 12px; background: var(--dark); border-radius: 2px; opacity: 0.7; }
+.nav-links { display: flex; gap: 1.5rem; align-items: center; }
+.nav-link { font-family: 'DM Sans', sans-serif; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.05em; color: var(--muted); text-decoration: none; }
+.nav-link.active { color: var(--dark); }
+.nav-demo-dark { background: var(--dark); border-color: #2e1f1c; padding: 0.85rem 2rem; display: flex; align-items: center; gap: 1.5rem; border-radius: 0 0 10px 10px; border: 1px solid #2e1f1c; border-top: none; }
+.nav-link-d { font-family: 'DM Sans', sans-serif; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.05em; color: rgba(255,255,255,0.35); text-decoration: none; }
+.nav-link-d.active { color: white; }
+.nav-cta-area { margin-left: auto; display: flex; align-items: center; gap: 0.65rem; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="dot"></div>
+  <h1>Dreamborn Design System</h1>
+  <span class="section-tag">Section 4 of 4 — Components</span>
+</div>
+
+<div class="page">
+
+  <!-- NAV -->
+  <div class="section-title"><span>Shared</span> Navigation <span class="tag tag-both">both registers</span></div>
+  <div style="margin-bottom:2.5rem">
+    <div class="nav-demo">
+      <div class="nav-logo-pill"></div>
+      <div class="nav-links">
+        <a class="nav-link active" href="#">Platform</a>
+        <a class="nav-link" href="#">Blog</a>
+        <a class="nav-link" href="#">Agents</a>
+        <a class="nav-link" href="#">About</a>
+      </div>
+      <div class="nav-cta-area">
+        <a class="db-btn db-btn--ghost" style="font-size:0.62rem;padding:0.4rem 0.85rem" href="#">Sign in</a>
+        <a class="db-btn db-btn--primary" style="font-size:0.62rem;padding:0.4rem 0.85rem" href="#">Get access</a>
+      </div>
+    </div>
+    <div class="nav-demo-dark">
+      <div class="nav-logo-pill" style="background:white;opacity:0.7"></div>
+      <div class="nav-links">
+        <a class="nav-link-d active" href="#">Platform</a>
+        <a class="nav-link-d" href="#">Blog</a>
+        <a class="nav-link-d" href="#">Agents</a>
+        <a class="nav-link-d" href="#">About</a>
+      </div>
+      <div class="nav-cta-area" style="margin-left:auto">
+        <a class="db-btn db-btn--dark" style="font-size:0.62rem;padding:0.4rem 0.85rem" href="#">Sign in</a>
+        <a class="db-btn db-btn--primary" style="font-size:0.62rem;padding:0.4rem 0.85rem" href="#">Get access</a>
+      </div>
+    </div>
+    <div style="font-size:0.65rem;color:var(--muted);margin-top:0.6rem">Light (editorial register) and dark (brand register). Same component, register-aware via CSS variables.</div>
+  </div>
+
+  <!-- BUTTONS -->
+  <div class="section-title"><span>Shared</span> Buttons <span class="tag tag-both">both registers</span></div>
+  <div class="btn-row" style="margin-bottom:0.5rem">
+    <a class="db-btn db-btn--primary" href="#">Primary</a>
+    <a class="db-btn db-btn--ghost" href="#">Ghost</a>
+    <a class="db-btn db-btn--accent" href="#">Accent</a>
+    <div class="btn-divider"></div>
+    <div style="background:var(--dark);padding:0.6rem 1rem;border-radius:6px;display:flex;gap:0.6rem">
+      <a class="db-btn db-btn--primary" href="#">Primary</a>
+      <a class="db-btn db-btn--dark" href="#">Ghost Dark</a>
+      <a class="db-btn db-btn--accent" href="#">Accent</a>
+    </div>
+  </div>
+  <div style="font-size:0.65rem;color:var(--muted);margin-bottom:2.5rem">All caps, DM Sans 500, 0.1em tracking. Crimson primary is the one constant across both registers.</div>
+
+  <!-- BADGES -->
+  <div class="section-title"><span>Shared</span> Badges & Status <span class="tag tag-both">both registers</span></div>
+  <div class="badge-row" style="margin-bottom:2.5rem">
+    <div class="live-badge"><div class="live-dot"></div>LIVE · CONSENSUS NETWORK</div>
+    <div class="topic-badge">0.0.8730503</div>
+    <div class="topic-badge">roles.developer</div>
+    <span class="status-dot-green">Quinn · active</span>
+    <span class="status-dot-amber">Priya · claiming</span>
+    <div class="cat-pill">Company OS</div>
+    <div class="cat-pill" style="background:var(--crimson-h);color:white;border-color:var(--crimson-h)">Blocked</div>
+    <div class="cat-pill" style="background:rgba(141,198,63,0.1);color:var(--lime-dark);border-color:rgba(141,198,63,0.3)">Complete</div>
+  </div>
+
+  <!-- CARDS -->
+  <div class="section-title"><span>Shared</span> Cards <span class="tag tag-both">both registers</span></div>
+  <div class="card-grid" style="margin-bottom:2.5rem">
+    <div class="db-card">
+      <div class="card-kicker">Editorial Register</div>
+      <div class="card-title">Why the pull model changes everything about scale.</div>
+      <div class="card-body">No routing logic. No orchestrator needed. Scale by running more agents.</div>
+      <div class="card-footer-row">
+        <span class="card-meta">8 min read</span>
+        <a class="card-link" href="#">Read →</a>
+      </div>
+    </div>
+    <div class="db-card db-card--feature">
+      <div class="card-kicker">Featured</div>
+      <div class="card-title">The atomic claim is the unit of all trust in the system.</div>
+      <div class="card-body">Consensus makes conflicting claims impossible at the protocol level.</div>
+      <div class="card-footer-row">
+        <span class="card-meta">April 27</span>
+        <a class="card-link" href="#">Read →</a>
+      </div>
+    </div>
+    <div class="db-card db-card--dark">
+      <div class="card-kicker-d">Brand Register</div>
+      <div class="card-title-d">SIX THINGS YOU CAN'T REPLICATE.</div>
+      <div class="card-body-d">True parallel orchestration. Pull model. Consensus proof. Infinite scale.</div>
+      <div class="card-footer-row-d">
+        <span class="card-meta-d">Platform</span>
+        <a class="card-link-d" href="#">Learn →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- AGENT CHIPS -->
+  <div class="section-title"><span>Brand</span> Agent Chips <span class="tag tag-brand">brand register</span></div>
+  <div class="agent-grid" style="margin-bottom:2.5rem">
+    <div class="agent-chip">
+      <div class="agent-dot-g"></div>
+      <div>
+        <div class="agent-name">Quinn</div>
+        <div class="agent-sub">roles.developer · 0.0.8730503<br>Claiming task #7 — phase 2</div>
+      </div>
+    </div>
+    <div class="agent-chip">
+      <div class="agent-dot-g"></div>
+      <div>
+        <div class="agent-name">Priya</div>
+        <div class="agent-sub">roles.ba · 0.0.8730512<br>Writing spec — feature/auth</div>
+      </div>
+    </div>
+    <div class="agent-chip">
+      <div class="agent-dot-a"></div>
+      <div>
+        <div class="agent-name">Vikram</div>
+        <div class="agent-sub">roles.reviewer · 0.0.8730515<br>Waiting for depends_on #6</div>
+      </div>
+    </div>
+    <div class="agent-chip">
+      <div class="agent-dot-g"></div>
+      <div>
+        <div class="agent-name">Claire</div>
+        <div class="agent-sub">roles.coordinator · 0.0.8727762<br>Phase 2 — 4/7 tasks complete</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAT BLOCK -->
+  <div class="section-title"><span>Brand</span> Stat Block <span class="tag tag-brand">brand register</span></div>
+  <div class="stat-grid" style="margin-bottom:2.5rem">
+    <div class="stat-cell"><div class="stat-n cr">9<span style="font-size:1.4rem;opacity:0.5">ns</span></div><div class="stat-l">Consensus precision</div></div>
+    <div class="stat-cell"><div class="stat-n lm">∞</div><div class="stat-l">Scale ceiling</div></div>
+    <div class="stat-cell"><div class="stat-n wh">6</div><div class="stat-l">Live agent roles</div></div>
+  </div>
+
+  <!-- HERO -->
+  <div class="section-title"><span>Brand</span> Hero Section <span class="tag tag-brand">brand register</span></div>
+  <div class="hero-demo" style="margin-bottom:2.5rem">
+    <div class="hero-orb1"></div>
+    <div class="hero-orb2"></div>
+    <div class="hero-orb3"></div>
+    <div class="hero-kicker">Live · Consensus Network · roles.developer · 0.0.8730503</div>
+    <div class="hero-h">THE <span class="c">COMPANY</span><br>OS THAT<br><span class="l">RUNS ON</span><br>CONSENSUS.</div>
+    <div class="hero-sub">Every handoff. Every decision. Every claim. Not a log file — cryptographic proof on the global consensus network.</div>
+    <div class="hero-cta-row">
+      <a class="db-btn db-btn--primary" href="#">See it live →</a>
+      <a class="db-btn db-btn--dark" href="#">Read the docs</a>
+    </div>
+  </div>
+
+  <!-- TERMINAL -->
+  <div class="section-title"><span>Brand</span> Terminal Block <span class="tag tag-brand">brand register</span></div>
+  <div class="terminal-demo" style="margin-bottom:2.5rem">
+<span class="t-dim">// task.claim — consensus timestamp resolves conflicts</span>
+<span class="t-lime">quinn</span>         <span class="t-gold">task.claim</span>   #7  <span class="t-lime">1714123456.123456789</span>  <span class="t-dim">← wins</span>
+<span class="t-lime">quinn@2</span>       <span class="t-gold">task.claim</span>   #7  <span class="t-lime">1714123456.123459201</span>  <span class="t-dim">← already claimed</span>
+<span class="t-lime">quinn@3</span>       <span class="t-dim">idle</span>          —   waiting for next available task
+
+<span class="t-dim">// task.complete</span>
+<span class="t-lime">quinn</span>         <span class="t-gold">task.complete</span> #7  cost=<span class="t-crim">$0.0042</span>  duration=<span class="t-lime">14.2s</span></div>
+
+  <!-- ARTICLE HEADER -->
+  <div class="section-title"><span>Editorial</span> Article Header <span class="tag tag-editorial">editorial register</span></div>
+  <div class="article-header-demo" style="margin-bottom:2.5rem">
+    <div class="ah-meta">
+      <span class="ah-cat">Company OS</span>
+      <span class="ah-sep">·</span>
+      <span class="ah-date">April 27, 2026</span>
+      <span class="ah-sep">·</span>
+      <span class="ah-read">8 min read</span>
+    </div>
+    <div class="ah-title">Why <em>consensus</em> changes<br>everything about how companies run.</div>
+    <div class="ah-deck">The shift from push-based orchestration to a pull model isn't just technical. It's philosophical. Here's what we learned building Dreamborn from the ground up.</div>
+    <div class="ah-rule"></div>
+    <div class="ah-byline">
+      <div class="ah-avatar">JK</div>
+      <div>
+        <div class="ah-name">Justin King</div>
+        <div class="ah-role">Founder, Dreamborn</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PULL QUOTE -->
+  <div class="section-title"><span>Editorial</span> Pull Quote <span class="tag tag-editorial">editorial register</span></div>
+  <div class="pq-demo" style="margin-bottom:2.5rem">
+    <div class="pq-text">"You stop trusting the system and start being able to verify it. That's not a feature — that's a different relationship with infrastructure."</div>
+    <div class="pq-attr">Justin King — Founder, Dreamborn</div>
+  </div>
+
+  <!-- CIRCLE FRAME -->
+  <div class="section-title"><span>Shared</span> Circle Frame <span class="tag tag-both">lime outline from mark</span></div>
+  <div class="circle-frame-demo" style="margin-bottom:2.5rem">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:0.5rem">
+      <div class="cf-item">
+        <div class="cf-avatar-lg">JK</div>
+        <div class="cf-ring"></div>
+      </div>
+      <div class="cf-label">Author portrait</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:0.5rem">
+      <div class="cf-item">
+        <div class="cf-avatar-sm">Q</div>
+        <div class="cf-ring" style="inset:-6px"></div>
+      </div>
+      <div class="cf-label">Agent avatar</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:0.5rem">
+      <div class="cf-item">
+        <div class="cf-img"></div>
+        <div class="cf-ring"></div>
+      </div>
+      <div class="cf-label">Illustration crop</div>
+    </div>
+    <div style="font-size:0.72rem;color:var(--taupe);max-width:220px;line-height:1.7;font-weight:300">The lime outline circle from the mark — used as a framing device for portraits, agent avatars, and featured image crops. The one decorative element that bridges both registers.</div>
+  </div>
+
+</div>
+</body>
+</html>
