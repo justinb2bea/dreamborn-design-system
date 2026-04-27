@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dreamborn — Dual Register</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --crimson: #8C1A13;
+    --lime: #8DC63F;
+    --lime-dark: #6a9a2c;
+    --taupe: #6B5F54;
+    --warm: #FAF8F5;
+    --dark: #0F0B0A;
+    --border: #E2DDD8;
+    --muted: #9B8E87;
+  }
+  body { background: #EEEBE7; font-family: 'DM Sans', sans-serif; }
+
+  .page-label {
+    text-align: center;
+    padding: 2rem 2rem 1.5rem;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    max-width: 1200px;
+    margin: 0 auto 3rem;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 40px rgba(0,0,0,0.12);
+  }
+  @media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
+
+  /* === REGISTER C — BRAND / MARKETING === */
+  .reg-c {
+    background: var(--dark);
+    padding: 4rem 3rem 3.5rem;
+    position: relative;
+    overflow: hidden;
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .reg-c-orb1 {
+    position: absolute; right: -60px; top: -60px;
+    width: 220px; height: 220px; border-radius: 50%;
+    background: rgba(140,26,19,0.28); pointer-events: none;
+  }
+  .reg-c-orb2 {
+    position: absolute; right: 60px; top: 20px;
+    width: 90px; height: 90px; border-radius: 50%;
+    background: rgba(141,198,63,0.16); pointer-events: none;
+  }
+  .reg-c-orb3 {
+    position: absolute; left: -40px; bottom: -40px;
+    width: 160px; height: 160px; border-radius: 50%;
+    background: rgba(107,95,84,0.15); pointer-events: none;
+  }
+
+  .reg-c .reg-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 2rem;
+  }
+  .reg-c h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 7vw, 5.5rem);
+    line-height: 0.92;
+    letter-spacing: 0.03em;
+    color: white;
+    position: relative;
+    z-index: 1;
+  }
+  .reg-c h2 .accent { color: var(--crimson); }
+  .reg-c h2 .lime { color: var(--lime); }
+  .reg-c .sub {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+    margin-top: 1.5rem;
+    max-width: 280px;
+    position: relative;
+    z-index: 1;
+  }
+  .reg-c .cta {
+    margin-top: 2.5rem;
+    display: inline-block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: white;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 0.6rem 1.2rem;
+    border-radius: 4px;
+    position: relative;
+    z-index: 1;
+  }
+  .reg-c-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+    margin-top: 3rem;
+  }
+
+  /* === REGISTER B — EDITORIAL / BLOG === */
+  .reg-b {
+    background: var(--warm);
+    padding: 4rem 3rem 3.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 520px;
+    border-left: 1px solid var(--border);
+  }
+  .reg-b .reg-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+  .reg-b .meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .reg-b .meta-cat {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--lime-dark);
+  }
+  .reg-b .meta-dot {
+    width: 3px; height: 3px; border-radius: 50%;
+    background: var(--border);
+  }
+  .reg-b .meta-date {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.65rem;
+    color: var(--muted);
+  }
+  .reg-b h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    line-height: 1.1;
+    color: var(--dark);
+    letter-spacing: -0.02em;
+  }
+  .reg-b h2 em {
+    font-weight: 300;
+    font-style: italic;
+    color: var(--crimson);
+  }
+  .reg-b .deck {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--taupe);
+    margin-top: 1.2rem;
+    max-width: 320px;
+  }
+  .reg-b .rule {
+    width: 2.5rem; height: 1px;
+    background: var(--border);
+    margin: 1.8rem 0;
+  }
+  .reg-b .byline {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .reg-b .avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--crimson), #c42820);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.75rem; color: white; letter-spacing: 0.05em;
+    flex-shrink: 0;
+  }
+  .reg-b .author-name {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--dark);
+  }
+  .reg-b .author-role {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.68rem;
+    color: var(--muted);
+    margin-top: 0.1rem;
+  }
+  .reg-b-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0.5;
+    margin-top: 3rem;
+  }
+
+  /* bottom notes */
+  .notes {
+    max-width: 1200px;
+    margin: 0 auto 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    padding: 0 0;
+  }
+  @media (max-width: 760px) { .notes { grid-template-columns: 1fr; } }
+  .note {
+    background: white;
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.05);
+  }
+  .note h4 {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.8rem;
+  }
+  .note p {
+    font-size: 0.8rem;
+    line-height: 1.7;
+    color: var(--taupe);
+  }
+  .note strong { color: var(--dark); }
+</style>
+</head>
+<body>
+
+<div class="page-label">Dreamborn — Dual Register System</div>
+
+<div class="split">
+
+  <!-- REGISTER C: Brand -->
+  <div class="reg-c">
+    <div class="reg-c-orb1"></div>
+    <div class="reg-c-orb2"></div>
+    <div class="reg-c-orb3"></div>
+    <div>
+      <div class="reg-tag">Register C — Marketing / Brand</div>
+      <h2>THE <span class="accent">COMPANY</span><br>OS THAT<br><span class="lime">RUNS ON</span><br>CONSENSUS</h2>
+      <p class="sub">Every handoff. Every decision. Cryptographic proof on the global consensus network.</p>
+      <a class="cta">See it live →</a>
+    </div>
+    <div class="reg-c-label">Homepage hero · Product landing · Campaigns · OOH</div>
+  </div>
+
+  <!-- REGISTER B: Editorial -->
+  <div class="reg-b">
+    <div>
+      <div class="reg-tag">Register B — Editorial / Blog</div>
+      <div class="meta">
+        <span class="meta-cat">Company OS</span>
+        <span class="meta-dot"></span>
+        <span class="meta-date">April 27, 2026 · 8 min read</span>
+      </div>
+      <h2>Why every company<br>needs <em>consensus</em><br>at its core.</h2>
+      <p class="deck">The shift from push-based orchestration to a pull model isn't just technical. It's philosophical. Here's what we learned building Dreamborn.</p>
+      <div class="rule"></div>
+      <div class="byline">
+        <div class="avatar">JK</div>
+        <div>
+          <div class="author-name">Justin King</div>
+          <div class="author-role">Founder, Dreamborn</div>
+        </div>
+      </div>
+    </div>
+    <div class="reg-b-label">Blog · Thought leadership · Long-form · Newsletters</div>
+  </div>
+
+</div>
+
+<div class="notes">
+  <div class="note">
+    <h4>Register C — Brand Voice</h4>
+    <p><strong>Bebas Neue</strong> for display, <strong>Lora italic</strong> for subheads + pull quotes. Dark backgrounds, the circle mark as ambient texture. Bold, architectural, memorable. Used on: homepage, campaigns, social, product marketing, pitch decks.</p>
+  </div>
+  <div class="note">
+    <h4>Register B — Editorial Voice</h4>
+    <p><strong>Fraunces</strong> for headlines (weight contrast: bold title, italic soft), <strong>DM Sans</strong> for body + UI. Warm white + generous leading. Quiet, readable, trustworthy. Used on: blog, newsletters, long-form, documentation, investor updates.</p>
+  </div>
+</div>
+
+</body>
+</html>
