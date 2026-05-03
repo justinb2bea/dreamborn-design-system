@@ -1,0 +1,52 @@
+{
+  "brand": "dreamborn",
+  "colors": {
+    "crimson": "#8B1A1A",
+    "stone": "#7A7060",
+    "chain": "#9F7B4C",
+    "lime": "#8DC63F",
+    "near_black": "#0F0B0A",
+    "off_white": "#FAF8F5"
+  },
+  "fonts": {
+    "display": "Playfair Display",
+    "body": "DM Sans",
+    "accent": "Bebas Neue"
+  },
+  "logos": {
+    "dreamborn": {
+      "full_color_light": "https://imagedelivery.net/C0nJXN4TRwsrV5P_U5q4RQ/dreamborn-full-color-light/public",
+      "full_color_dark": "https://imagedelivery.net/C0nJXN4TRwsrV5P_U5q4RQ/dreamborn-full-color-dark/public",
+      "full_white_dark": "https://imagedelivery.net/C0nJXN4TRwsrV5P_U5q4RQ/dreamborn-full-white-dark/public",
+      "full_black_light": "https://imagedelivery.net/C0nJXN4TRwsrV5P_U5q4RQ/dreamborn-full-black-light/public",
+      "mark_color_light": "https://imagedelivery.net/C0nJXN4TRwsrV5P_U5q4RQ/dreamborn-mark-color-light/public",
+      "mark_color_dark": "https://imagedelivery.net/C0nJXN4TRwsrV5P_U5q4RQ/dreamborn-mark-color-dark/public",
+      "mark_white_dark": "https://imagedelivery.net/C0nJXN4TRwsrV5P_U5q4RQ/dreamborn-mark-white-dark/public",
+      "mark_black_light": "https://imagedelivery.net/C0nJXN4TRwsrV5P_U5q4RQ/dreamborn-mark-black-light/public",
+      "text_color_light": "https://imagedelivery.net/C0nJXN4TRwsrV5P_U5q4RQ/dreamborn-text-color-light/public",
+      "text_color_dark": "https://imagedelivery.net/C0nJXN4TRwsrV5P_U5q4RQ/dreamborn-text-color-dark/public",
+      "favicon": "https://imagedelivery.net/C0nJXN4TRwsrV5P_U5q4RQ/dreamborn-favicon/public",
+      "favicon_alt": "https://imagedelivery.net/C0nJXN4TRwsrV5P_U5q4RQ/dreamborn-favicon-alt/public"
+    },
+    "bezel": {
+      "black_on_white": "https://imagedelivery.net/C0nJXN4TRwsrV5P_U5q4RQ/bezel-black-on-white/public",
+      "grey_on_white": "https://imagedelivery.net/C0nJXN4TRwsrV5P_U5q4RQ/bezel-grey-on-white/public",
+      "white": "https://imagedelivery.net/C0nJXN4TRwsrV5P_U5q4RQ/bezel-white/public"
+    }
+  },
+  "usage": {
+    "dark_template": {
+      "logo": "dreamborn.full_color_dark",
+      "mark": "dreamborn.mark_color_dark"
+    },
+    "light_template": {
+      "logo": "dreamborn.full_color_light",
+      "mark": "dreamborn.mark_color_light"
+    },
+    "dark_mono": {
+      "logo": "dreamborn.full_white_dark",
+      "mark": "dreamborn.mark_white_dark"
+    },
+    "favicon": "dreamborn.favicon"
+  }
+}
