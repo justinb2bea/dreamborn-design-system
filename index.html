@@ -8,7 +8,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="dreamborn.css">
 <style>
-  body { data-register: editorial; }
   .ds-index {
     min-height: 100vh;
     background: #0F0B0A;
@@ -31,9 +30,9 @@
   .orb3 { width: 34px; height: 34px; border-radius: 50%; background: #6B5F54; position: absolute; right: 4px; top: 20px; opacity: 0.7; }
   .orbit { width: 76px; height: 76px; border-radius: 50%; border: 1.5px solid #8DC63F; position: absolute; left: -2px; top: -4px; opacity: 0.5; }
   h1 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 3rem;
-    letter-spacing: 0.05em;
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    letter-spacing: 0;
     color: white;
     margin-bottom: 0.5rem;
   }
@@ -59,7 +58,7 @@
   .version { margin-top: 3rem; font-size: 0.62rem; color: rgba(255,255,255,0.2); letter-spacing: 0.12em; font-family: 'SF Mono', monospace; }
 </style>
 </head>
-<body>
+<body data-register="editorial">
 <div class="ds-index">
   <div class="mark" style="height:80px">
     <div class="orb1"></div>
@@ -68,15 +67,17 @@
     <div class="orbit"></div>
   </div>
   <h1>DREAM<span>BORN</span></h1>
-  <p>Design System · v0.1.0</p>
+  <p>AI-first Design System · v0.3.0</p>
   <div class="links">
-    <a href="docs/color-system.html">Color System</a>
-    <a href="docs/typography.html">Typography</a>
-    <a href="examples/brand.html">Brand Register</a>
-    <a href="examples/editorial.html">Editorial Register</a>
+    <a href="design.md">Design Brief</a>
+    <a href="dreamborn.design.json">AI Contract</a>
+    <a href="examples/color-system.html">Color System</a>
+    <a href="examples/typography.html">Typography</a>
+    <a href="examples/dual-register.html">Registers</a>
+    <a href="examples/forge-register.html">Forge</a>
     <a href="dreamborn.css" class="primary">dreamborn.css</a>
   </div>
-  <div class="version">@layer tokens, base, components · dual register · v0.1.0</div>
+  <div class="version">@layer tokens, base, components · three registers · v0.3.0</div>
 </div>
 </body>
 </html>

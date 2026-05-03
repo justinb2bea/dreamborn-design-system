@@ -1,0 +1,181 @@
+{
+  "name": "Dreamborn Design System",
+  "version": "0.3.0",
+  "purpose": "AI-executable design contract for Dreamborn interfaces.",
+  "css": "dreamborn.css",
+  "registers": {
+    "brand": {
+      "useFor": [
+        "homepage",
+        "product story pages",
+        "campaigns",
+        "live public operating surfaces",
+        "conversion pages"
+      ],
+      "mood": "cinematic, proof-first, founder-built, human plus operational",
+      "requiredSignals": [
+        "clear product or page purpose in the first viewport",
+        "visible proof of work above or near the fold",
+        "specific next action"
+      ],
+      "typography": {
+        "signal": "Bebas Neue for short brand marks and compact emphasis only",
+        "headline": "Fraunces for most H1/H2 moments",
+        "narrative": "Lora for atmospheric supporting copy",
+        "ui": "DM Sans",
+        "machine": "Fira Code or SF Mono"
+      }
+    },
+    "editorial": {
+      "useFor": [
+        "Thinking articles",
+        "essays",
+        "explainers",
+        "case-study writing",
+        "reading surfaces"
+      ],
+      "mood": "thoughtful, clear, high-trust, magazine-like",
+      "requiredSignals": [
+        "readable title and deck",
+        "narrow body column",
+        "cited or linked proof when claims depend on evidence"
+      ],
+      "typography": {
+        "headline": "Fraunces",
+        "body": "DM Sans",
+        "accent": "Lora for quotes or narrative moments",
+        "machine": "Fira Code or SF Mono for receipts and references"
+      }
+    },
+    "forge": {
+      "useFor": [
+        "internal tools",
+        "dashboards",
+        "cockpit views",
+        "live operations",
+        "ledgers",
+        "agent task monitors"
+      ],
+      "mood": "engineered, live, accountable, operational",
+      "requiredSignals": [
+        "current state",
+        "work queue or ledger",
+        "status, owner, cost, duration, or verification where available"
+      ],
+      "typography": {
+        "display": "DM Sans",
+        "body": "DM Sans",
+        "machine": "Fira Code or SF Mono"
+      }
+    }
+  },
+  "tokens": {
+    "colors": {
+      "crimson": "#8C1A13",
+      "crimsonHover": "#6B130E",
+      "lime": "#8DC63F",
+      "taupe": "#6B5F54",
+      "warmWhite": "#FAF8F5",
+      "warmBlack": "#0F0B0A"
+    },
+    "fontRoles": {
+      "brandSignal": "--db-font-brand-signal",
+      "brandHeadline": "--db-font-brand-headline",
+      "brandNarrative": "--db-font-brand-narrative",
+      "display": "--db-font-display",
+      "body": "--db-font-body",
+      "ui": "--db-font-ui",
+      "machine": "--db-font-mono"
+    },
+    "spacingPrefix": "--db-space-",
+    "componentPrefix": "db-"
+  },
+  "components": {
+    "layout": [
+      "db-container",
+      "db-container--wide",
+      "db-container--narrow",
+      "db-section",
+      "db-page",
+      "db-hero",
+      "db-hero--split"
+    ],
+    "typography": [
+      "db-label",
+      "db-signal",
+      "db-display",
+      "db-body",
+      "db-prose",
+      "db-pullquote"
+    ],
+    "actions": [
+      "db-btn",
+      "db-btn--primary",
+      "db-btn--ghost",
+      "db-btn--accent"
+    ],
+    "proof": [
+      "db-live-badge",
+      "db-proof-grid",
+      "db-proof-cell",
+      "db-live-panel",
+      "db-feed",
+      "db-feed-row",
+      "db-ledger-row",
+      "db-receipt",
+      "db-agent-card",
+      "db-work-card"
+    ],
+    "editorial": [
+      "db-article-shell",
+      "db-article-rail",
+      "db-article-proof"
+    ],
+    "chat": [
+      "db-chat",
+      "db-message",
+      "db-prompt-list",
+      "db-prompt"
+    ]
+  },
+  "recipes": [
+    "recipes/brand-homepage.md",
+    "recipes/live-work-surface.md",
+    "recipes/editorial-article.md"
+  ],
+  "prompts": [
+    "prompts/google-stitch-brand-page.md",
+    "prompts/google-stitch-forge-surface.md",
+    "prompts/codex-design-review.md"
+  ],
+  "forbiddenPatterns": [
+    "purple or blue AI gradients",
+    "generic SaaS hero copy",
+    "Bebas Neue as the default font for all brand headings",
+    "proof hidden below multiple marketing sections",
+    "fabricated operating metrics",
+    "stock-style atmospheric AI imagery",
+    "cards nested inside cards",
+    "large pill-shaped page sections",
+    "decorative dashboards that do not show real state"
+  ],
+  "qualityBar": [
+    "The first screen says what the page or product is.",
+    "The first screen shows what work Dreamborn is doing.",
+    "The interface shows evidence that the work is real.",
+    "The next action is visible and specific.",
+    "Typography uses roles, not one font everywhere.",
+    "Mobile text wraps without overlap or horizontal scrolling."
+  ],
+  "audit": {
+    "script": "checks/audit-dreamborn.js",
+    "checks": [
+      "dreamborn.css is loaded",
+      "registers are declared",
+      "legacy tokens are reported",
+      "forbidden colors and gradients are reported",
+      "Bebas Neue overuse is reported",
+      "proof components are present on brand and forge surfaces"
+    ]
+  }
+}

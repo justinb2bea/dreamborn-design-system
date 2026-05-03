@@ -1,16 +1,24 @@
 {
   "brand": "dreamborn",
+  "version": "0.3.0",
+  "css": "dreamborn.css",
+  "ai_contract": "dreamborn.design.json",
   "colors": {
-    "crimson": "#8B1A1A",
-    "stone": "#7A7060",
-    "chain": "#9F7B4C",
+    "crimson": "#8C1A13",
+    "stone": "#8A7E6A",
+    "chain": "#C9963A",
     "lime": "#8DC63F",
     "near_black": "#0F0B0A",
     "off_white": "#FAF8F5"
   },
   "fonts": {
-    "display": "Playfair Display",
+    "brand_signal": "Bebas Neue",
+    "brand_headline": "Fraunces",
+    "brand_narrative": "Lora",
+    "display": "Fraunces",
     "body": "DM Sans",
+    "ui": "DM Sans",
+    "machine": "Fira Code",
     "accent": "Bebas Neue"
   },
   "logos": {
